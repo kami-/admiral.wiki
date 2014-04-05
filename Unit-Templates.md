@@ -57,7 +57,14 @@ As for the syntax, you must always end the class and it's field with a `;`. Arra
 
 ##Inheritance
 
-One of the nice features of using class definitions is that a class can inherit their parent's fields. In this example we have basic Woodland and Desert templates for the Russian faction.
+One of the nice features of using class definitions is that a class can inherit their parent's fields.
+```c++
+class RU_Woodland : Base {
+};
+```
+This is the syntax for inheriting. When you define a class after the name, you put a `:` and the name of the parent class. In this example `RU_Woodland` inherits the fields of the parent class `Base`.
+
+In this example we have basic Woodland and Desert templates for the Russian faction.
 ```c++
 class Base {
     side=SIDE_WEST;
@@ -67,6 +74,7 @@ class Base {
     technicals[]={"Ikarus"};
     armour[]={"Ikarus"};
 };
+
 class RU_Woodland : Base {
     side=SIDE_EAST;
     infantry[] = {"RU_Soldier", "RU_Soldier", "RU_Soldier", "RU_Soldier", "RU_Soldier", "RU_Soldier", "RU_Soldier_GL", "RU_Soldier_GL", "RU_Soldier_MG", "RU_Soldier_AR", "RU_Soldier_AR", "RU_Soldier_AR", "RU_Soldier_LAT"};
@@ -88,5 +96,13 @@ Now for class `RU_Desert`, we inherit from `RU_Woodland ` class. Since we are us
 
 ##Ingame usage
 By default the zones are using the template defined by `adm_default_cqc_unitTemplate`, `adm_default_patrol_unitTemplate` and `adm_default_camp_unitTemplate` setting variables in `settings.sqf`.
+```
+adm_default_cqc_unitTemplate = "Base";
+adm_default_patrol_unitTemplate = "Base";
+adm_default_camp_unitTemplate = "Base";
+```
 
-To force a zone to use a given template, you must add a config entry `["unitTemplate", "<template class name>"]`, to the zone's init configuration. For example: ```[thisTrigger, [["pool", 20], ["unitTemplate", "RU_Woodland"]] call adm_common_fnc_setConfig;```
+To force a zone to use a given template, you must add a config entry `["unitTemplate", "<template class name>"]`, to the zone's init configuration. For example: 
+* **CQC zone:** Using template `RU_Woodland` ```[thisTrigger, [["pool", 20], ["unitTemplate", "RU_Woodland"]] call adm_common_fnc_setConfig;```
+* **Camp zone:** Using template `RU_Desert` ```[thisTrigger, [["type", "periodic"],["pool", [10,3,2]],["wave", [2,1,1]],["campDelay", 60], ["groupDelay", [60,60,60]], ["unitTemplate", "RU_Desert"]]] call adm_common_fnc_setConfig;```
+* **Patrol zone:** Using default template defined with `adm_default_patrol_unitTemplate` variable ```[thisTrigger, [["pool",[6,2,1]]]] call adm_common_fnc_setConfig;```
