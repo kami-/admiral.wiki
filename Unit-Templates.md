@@ -14,16 +14,30 @@ class AdmiralUnitTemplates {
         infantry[]={"Cow02", "Cow03", "Cow04", "Fin", "Goat", "Cock", "Pastor", "Rabbit", "Sheep", "WildBoar"};
         crewmen[]={"Cow02", "Cow03", "Cow04", "Fin", "Goat", "Cock", "Pastor", "Rabbit", "Sheep", "WildBoar"};
         pilots[]={};
-        technical[]={"Ikarus"};
+        technicals[]={"Ikarus"};
         armour[]={"Ikarus"};
     };
 
-    class USMC_Woodland : Base {
-        infantry[]={"classname1"};
-        crewmen[]={"classname1"};
-        pilots[]={"classname1"};
-        technical[]={"classname1"};
-        armour[]={"classname1"};
+    class RU_Woodland : Base {
+        side=SIDE_EAST;
+        infantry[] = {"RU_Soldier", "RU_Soldier", "RU_Soldier", "RU_Soldier", "RU_Soldier", "RU_Soldier", "RU_Soldier_GL", "RU_Soldier_GL", "RU_Soldier_MG", "RU_Soldier_AR", "RU_Soldier_AR", "RU_Soldier_AR", "RU_Soldier_LAT"};
+        crewmen[] = {"RU_Soldier_Crew"};
+        pilots[] = {"RU_Soldier_Pilot"};
+        technicals[] = {"ACE_UAZ_MG_RU"};
+        armour[] = {"ACE_T72B_Base"};
+    };
+
+    class RU_Desert : RU_Woodland {
+        infantry[] = {"ACE_RU_Soldier_D", "ACE_RU_Soldier_D", "ACE_RU_Soldier_D", "ACE_RU_Soldier_D", "ACE_RU_Soldier_D", "ACE_RU_Soldier_D", "ACE_RU_Soldier_GL_D", "ACE_RU_Soldier_GL_D", "ACE_RU_Soldier_MG_D", "ACE_RU_Soldier_AR_D", "ACE_RU_Soldier_AR_D", "ACE_RU_Soldier_AR_D", "ACE_RU_Soldier_LAT_D"};
+        crewmen[] = {"ACE_RU_Soldier_Crew_D"};
+        pilots[] = {"ACE_RU_Soldier_Pilot_D"};
+    };
+
+    class RU_Winter : RU_Woodland {
+        infantry[] = {"RW_RU_Soldier", "RW_RU_Soldier", "RW_RU_Soldier", "RW_RU_Soldier", "RW_RU_Soldier", "RW_RU_Soldier", "RW_RU_Soldier_GL", "RW_RU_Soldier_GL", "RW_RU_Soldier_MG", "RW_RU_Soldier_AR", "RW_RU_Soldier_AR", "RW_RU_Soldier_AR", "RW_RU_Soldier_LAT"};
+        crewmen[] = {"RW_RU_Soldier_Crew"};
+        pilots[] = {"RW_RU_Soldier_Pilot"};
+        armour[] = {"RW_T72_RU"};
     };
 };
 ```
@@ -34,9 +48,41 @@ You must put all your templates in the ```AdmiralUnitTemplates``` class. Templat
 
 * **side:** This determines, which side the groups will be in. Values can be `SIDE_EAST`, `SIDE_WEST`, `SIDE_IND`, `SIDE_CIV`.
 * **infantry:** This is an array of infantry classnames. These are the units that will be spawned in infantry groups with Patrol and Camp zones and inside buildings with CQC zones. To increase the spawning chance of a classname, simply add it more, than once.
-* **crewmen:** This is an array of crewmen classnames. These are the units that will be spawned in armour groups with Patrol and Camp zones. To increase the spawning chance of a classname, simply add it more, than once.
+* **crewmen:** This is an array of crewman classnames. These are the units that will be spawned in armour groups with Patrol and Camp zones. To increase the spawning chance of a classname, simply add it more, than once.
 * **pilots:** This is an array of pilot classnames. This field is not used currentlyso it can be left empty, or can be removed completly. To increase the spawning chance of a classname, simply add it more, than once.
-* **technical:** This is an array of technical classnames. These are the units that will be spawned as the vehicle of a technical group with Patrol and Camp zones. To increase the spawning chance of a classname, simply add it more, than once.
+* **technicals:** This is an array of technical classnames. These are the units that will be spawned as the vehicle of a technical group with Patrol and Camp zones. To increase the spawning chance of a classname, simply add it more, than once.
 * **armour:** This is an array of armour classnames. These are the units that will be spawned as the vehicle of a armour group with Patrol and Camp zones. To increase the spawning chance of a classname, simply add it more, than once.
 
 As for the syntax, you must always end the class and it's field with a `;`. Array fields have `[]` at the end of their fieldname , and the elements are between `{}`. Elements must be separated by `,`, but the last element must not be followed by one.
+
+##Inheritance
+
+One of the nice features of using class definitions is that a class can inherit their parent's fields. In this example we have basic Woodland and Desert templates for the Russian faction.
+```c++
+class Base {
+    side=SIDE_WEST;
+    infantry[]={"Cow02", "Cow03", "Cow04", "Fin", "Goat", "Cock", "Pastor", "Rabbit", "Sheep", "WildBoar"};
+    crewmen[]={"Cow02", "Cow03", "Cow04", "Fin", "Goat", "Cock", "Pastor", "Rabbit", "Sheep", "WildBoar"};
+    pilots[]={};
+    technicals[]={"Ikarus"};
+    armour[]={"Ikarus"};
+};
+class RU_Woodland : Base {
+    side=SIDE_EAST;
+    infantry[] = {"RU_Soldier", "RU_Soldier", "RU_Soldier", "RU_Soldier", "RU_Soldier", "RU_Soldier", "RU_Soldier_GL", "RU_Soldier_GL", "RU_Soldier_MG", "RU_Soldier_AR", "RU_Soldier_AR", "RU_Soldier_AR", "RU_Soldier_LAT"};
+    crewmen[] = {"RU_Soldier_Crew"};
+    pilots[] = {"RU_Soldier_Pilot"};
+    technicals[] = {"ACE_UAZ_MG_RU"};
+    armour[] = {"ACE_T72B_Base"};
+};
+```
+As you can see the `RU_Woodland` class inherits from the `Base` class. Since we don't want to use any of the fields from `Base`, we overwrite them by simply redefining them.
+```c++
+class RU_Desert : RU_Woodland {
+    infantry[] = {"ACE_RU_Soldier_D", "ACE_RU_Soldier_D", "ACE_RU_Soldier_D", "ACE_RU_Soldier_D", "ACE_RU_Soldier_D", "ACE_RU_Soldier_D", "ACE_RU_Soldier_GL_D", "ACE_RU_Soldier_GL_D", "ACE_RU_Soldier_MG_D", "ACE_RU_Soldier_AR_D", "ACE_RU_Soldier_AR_D", "ACE_RU_Soldier_AR_D", "ACE_RU_Soldier_LAT_D"};
+    crewmen[] = {"ACE_RU_Soldier_Crew_D"};
+    pilots[] = {"ACE_RU_Soldier_Pilot_D"};
+};
+```
+Now for class `RU_Desert`, we inherit from `RU_Woodland ` class. Since we are using the same side (`SIDE_EAST`), we can ommit the `side` field. We don't want to use the inherited woodland `infantry[]`, `crewmen[]` and `pilots[]` class names, so we overwrite those fields by redefining them. Now for `technicals[]` and `armour[]`, we want to use the same class names, so we ommit the fields as we did with `side[]`.
+
