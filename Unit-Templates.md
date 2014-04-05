@@ -86,3 +86,7 @@ class RU_Desert : RU_Woodland {
 ```
 Now for class `RU_Desert`, we inherit from `RU_Woodland ` class. Since we are using the same side (`SIDE_EAST`), we can ommit the `side` field. We don't want to use the inherited woodland `infantry[]`, `crewmen[]` and `pilots[]` class names, so we overwrite those fields by redefining them. Now for `technicals[]` and `armour[]`, we want to use the same class names, so we ommit the fields as we did with `side[]`.
 
+##Ingame usage
+By default the zones are using the template defined by `adm_default_cqc_unitTemplate`, `adm_default_patrol_unitTemplate` and `adm_default_camp_unitTemplate` setting variables in `settings.sqf`.
+
+To force a zone to use a given template, you must add a config entry `["unitTemplate", "<template class name>"]`, to the zone's init configuration. For example: ```[thisTrigger, [["pool", 20], ["unitTemplate", "RU_Woodland"]] call adm_common_fnc_setConfig;```
