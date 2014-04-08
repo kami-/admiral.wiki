@@ -10,11 +10,11 @@ call compile preProcessFileLineNumbers "admiral\admiral_init.sqf";
 
 #Using zones
 
-Currently there are 3 types of zones, CQC for urban environments, Camps for reinforcements/wave attacks and Patrolling for everything else. The zones are triggers, just like in DAC.
+Currently there are 3 types of zones, CQC for urban environments, Camps for reinforcements/wave attacks and Patrolling for patrolling a given area.
 
 ##CQC
 
-Used for urban combat. AI will spawn inside buildings and react to player presence. AI can be forced to look and fire at the player if their line of sight is not blocked. Only infantry can be spawned with the CQC zones. Spawned units are selected from the file [unitType array](UnitTypes.md).
+Used for urban combat. AI will spawn inside buildings and react to player presence. By default CQC AI is forced to look and fire at the closest enemy, if their line of sight is not blocked. This functionality significantly increases the reaction time of the AI, but it can be turned off. The spawned infantry should stay at their spawn position, but they may move around. Spawned units are selected from the file [unitType array](UnitTypes.md). Only infantry can be spawned with the CQC zones.
 
 ###Configuration
 
