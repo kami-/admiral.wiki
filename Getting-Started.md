@@ -1,6 +1,6 @@
 #Install
 
-Copy the ```admiral/``` folder to the mission's root directory. Insert this code snippet at the end of init.sqf:
+Copy the `admiral/` folder to the mission's root directory. Insert this code snippet at the end of `init.sqf`:
 ```
 // The default player names of headless client. If your HC has a different name, add it to the array below and uncomment it.
 //adm_hc_defaultNames = ["HC", "HeadlessClient"];
@@ -16,6 +16,8 @@ Currently there are 3 types of zones, CQC for urban environments, Camps for rein
 
 Used for urban combat. AI will spawn inside buildings and react to player presence. By default CQC AI is forced to look and fire at the closest enemy, if their line of sight is not blocked. This functionality significantly increases the reaction time of the AI, but it can be turned off. The spawned infantry should stay at their spawn position, but they may move around. Spawned units are selected from the file [unitType array](UnitTypes.md). Only infantry can be spawned with the CQC zones.
 
+CQC uses building positions, to place units inside buildings. These are defined as part of the building model. If the creator of the model didn't define any positions, CQC can't spawn any units inside that building.
+
 ###Configuration
 
 ![CQC Minimal requirements](https://bitbucket.org/_kami/404_ai/wiki/img/cqc_min.png "CQC Minimal requirements")
@@ -23,20 +25,24 @@ Used for urban combat. AI will spawn inside buildings and react to player presen
 These are the minimal requirements for a trigger to work as a CQC zone:
 
 * **Axes:** Must be **below 500**, otherwise there's a chance that CQC triggers won't initialize properly.
-* **Text:** Must be ```cqc```, else it won't be recognized as CQC zone.
-* **Trigger activation:** A zone won't spawn units until the trigger has been activated. Read about it [here](TriggerActivation.md).
-* **On Act.:** Must have the statement ```[thisTrigger, [["pool", x]]] call adm_common_fnc_setConfig;```, where:
-    * ```x``` is the **MAXIMUM** number of units that could spawn.
+* **Text:** Must be `cqc`, else it won't be recognized as CQC zone.
+* **Trigger activation:** An SQF expression that can be evaluated to `true` or `false`. Activates the zone and start spawning the units. Read about it [here](TriggerActivation.md).
+* **On Act.:** Must have the statement `[thisTrigger, [["pool", x]]] call adm_common_fnc_setConfig;`, where:
+    * `x` is the **MAXIMUM** number of units that can spawn.
 
-These are the additional arguements that you can use to customise the CQC zones further:
+These are the additional config entries that you can use to customise the CQC zones further:
 
-* **Minimum height:** Minimum height can be specified to force units to only spawn above ```y``` metres using the argument ```["minHeight", y]```
+* **Minimum height:** Minimum height can be specified to force units to only spawn above `h` metres using entry `["minHeight", h]`. Remember, if there are no positions
 
-An example call would look like: ```[thisTrigger, [["pool", 20], ["minHeight", 2]]] call adm_common_fnc_setConfig;```
+Examples:
+* **With minimum height:** `[thisTrigger, [["pool", 20], ["minHeight", 2]]] call adm_common_fnc_setConfig;`
+* **Without minimum height:** `[thisTrigger, [["pool", 18]]] call adm_common_fnc_setConfig;`
 
 ##Patrol
 
-Used for patrolling an area. AI will follow waypoints and react to player presence. If an enemy is encountered the AI will try to call for reinforcements. AI will fight until the enemy is dead, or is out of range. Infantry, technicals and armour can be spawned by the zones. Spawned units are selected from the [unitType array](UnitTypes.md).
+Used for patrolling an area. AI will follow randomly generated waypoints in the zone area and react to enemy presence. Additionally AI will react to enemy based on their numbers and composition with [behavior system](Behavior.md). Infantry, technicals and armour can be spawned by the zones. Spawned units are selected from the [unitType array](UnitTypes.md).
+
+To help frequent use cases, Patrol zones can be "moved" to a given position, or can "follow" a given object.
 
 ###Configuration
 
@@ -44,19 +50,33 @@ Used for patrolling an area. AI will follow waypoints and react to player presen
 
 These are the minimal requirements for a trigger to work as a Patrol zone:
 
-* **Text:** Must be ```patrol```, else it won't be recognized as Patrol zone.
-* **Trigger activation:** A zone won't spawn units until the trigger has been activated. Read about it [here](TriggerActivation.md).
-* **On Act.:** Must have the statement ```[thisTrigger, [["pool", [x,y,z]]]] call adm_common_fnc_setConfig;```, where:
-    * ```x```, ```y```, ```z``` are the number of infantry, technical and armour groups that will be spawned.
+* **Text:** Must be `patrol`, else it won't be recognized as Patrol zone.
+* **Trigger activation:** An SQF expression that can be evaluated to `true` or `false`. Activates the zone and start spawning the units. Read about it [here](TriggerActivation.md).
+* **On Act.:** Must have the statement `[thisTrigger, [["pool", [x,y,z]]]] call adm_common_fnc_setConfig;`, where:
+    * `x`, `y`, `z` are the number of infantry, technical and armour groups that will be spawned.
+
+Examples:
+* **Infantry only:** `[thisTrigger, [["pool", [10, 0, 0]]]] call adm_common_fnc_setConfig;`
+* **A bit of everything:** `[thisTrigger, [["pool", [3, 2, 1]]]] call adm_common_fnc_setConfig;`
 
 ###Move
 
-Calling the function ```[_zone, _position, _triggerArea] call adm_patrol_fnc_moveZone``` will move the zone to ```_position```. ```_triggerArea``` will change the shape and size of the zone, but can be omitted. Moving the zone will create new waypoints for the zone's groups at the new position. This works like DAC zone movement.
+Calling the function `[_zone, _position, _triggerArea] call adm_patrol_fnc_moveZone` will move the zone to `_position`. `_triggerArea` will change the shape and size of the zone, but can be omitted. The trigger area format is the same as [triggerArea](https://community.bistudio.com/wiki/triggerArea) used for editor triggers. Moving the zone will create new waypoints for the zone's groups at the new position. If you want a zone to follow a player/unit, use "follow" instead of moving the zone manually, becasue follow is more efficient.
+
+Example:
+* **Move zone to player:** Given you have the zone named `move_zone`, `[move_zone, position player] call adm_patrol_fnc_moveZone`
+* **Move zone to concrete position with triggerArea:** Given you have the zone named `square_zone`, the position at `[100.5, 214.1, 1]` and you want a 500 metres square, `[square_zone, [100.5, 214.1, 1], [500, 500, 0, true]] call adm_patrol_fnc_moveZone`
 
 ###Follow
 
-Calling the function ```[_zone,_object,_delay,_triggerArea] call adm_patrol_fnc_followZone``` will make the zone follow the given ```_object```. _delay is the time elapsed between zone position updates (Keep delay as high as possible). ```_triggerArea``` will change the shape and size of the zone, but can be omitted. The zone's groups will follow the ```_object```. If you want a zone to follow a player/unit, use follow instead of moving the zone manually, becasue follow is more efficient.
+Calling the function `[_zone,_object,_delay,_triggerArea] call adm_patrol_fnc_followZone` will make the zone follow the given `_object`. _delay is the time elapsed between zone position updates (Keep delay as high as possible). `_triggerArea` will change the shape and size of the zone, but can be omitted. The trigger area format is the same as [triggerArea](https://community.bistudio.com/wiki/triggerArea) used for editor triggers. The zone's groups will follow the `_object`.
+
 To stop a zone from following an object use ```[_zone] call adm_patrol_fnc_stopFollowZone```.
+
+Example:
+* **Make zone follow player every 2 minutes:** Given you have the zone named `follow_zone`, `[follow_zone, player, 180] call adm_patrol_fnc_followZone`
+* **Make zone follow a vehicle every minute with triggerArea:** Given you have the zone named `vehicle_zone`, the vehicle names 'follow_me' and you want a 400 metres circle, `[square_zone, follow_me, 60, [200, 200, 0, false]] call adm_patrol_fnc_moveZone`
+* **Stop follow zone:** Given you have the zone named `stop_me_zone`, `[stop_me_zone] call adm_patrol_fnc_stopFollowZone`
 
 ##Camps
 
