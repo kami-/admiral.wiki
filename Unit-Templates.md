@@ -103,6 +103,6 @@ adm_default_camp_unitTemplate = "Base";
 ```
 
 To force a zone to use a given template, you must add a config entry `["unitTemplate", "<template class name>"]`, to the zone's init configuration. For example: 
-* **CQC zone:** Using template `RU_Woodland` ```[thisTrigger, [["pool", 20], ["unitTemplate", "RU_Woodland"]] call adm_common_fnc_setConfig;```
+* **CQC zone:** Using template `RU_Woodland` ```[thisTrigger, [["pool", 20], ["unitTemplate", "RU_Woodland"]]] call adm_common_fnc_setConfig;```
 * **Camp zone:** Using template `RU_Desert` ```[thisTrigger, [["type", "periodic"],["pool", [10,3,2]],["wave", [2,1,1]],["campDelay", 60], ["groupDelay", [60,60,60]], ["unitTemplate", "RU_Desert"]]] call adm_common_fnc_setConfig;```
 * **Patrol zone:** Using default template defined with `adm_default_patrol_unitTemplate` variable ```[thisTrigger, [["pool",[6,2,1]]]] call adm_common_fnc_setConfig;```
