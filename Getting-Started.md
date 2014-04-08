@@ -20,7 +20,7 @@ CQC uses building positions, to place units inside buildings. These are defined 
 
 ###Configuration
 
-####here be pictures of dragons
+![Basic CQC configuration](https://i.imgflip.com/80dd0.jpg)
 
 These are the minimal requirements for a trigger to work as a CQC zone:
 
@@ -46,7 +46,7 @@ To help frequent use cases, Patrol zones can be "moved" to a given position, or 
 
 ###Configuration
 
-####here be pictures of dragons
+![Basic patrol configuration](https://i.imgflip.com/80dd0.jpg)
 
 These are the minimal requirements for a trigger to work as a Patrol zone:
 
@@ -87,11 +87,11 @@ The difference between camp types are the number of groups spawned and when they
 
 These are the minimal requirements for a trigger to work as a Camp zone:
 
-####here be pictures of dragons
+![Basic pathconfiguration](https://i.imgflip.com/80dd0.jpg)
 
 Every camp zone must have at least one path. A path is a game logic that has at least 1 waypoint and is inside the camp's trigger area.
 
-####here be pictures of dragons
+![Basic camp configuration](https://i.imgflip.com/80dd0.jpg)
 
 By default paths allow infantry, technicals and armour to use them. To limit the usage of a path by group type:
 
