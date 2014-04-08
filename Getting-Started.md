@@ -20,7 +20,7 @@ CQC uses building positions, to place units inside buildings. These are defined 
 
 ###Configuration
 
-![CQC Minimal requirements](https://bitbucket.org/_kami/404_ai/wiki/img/cqc_min.png "CQC Minimal requirements")
+####here be pictures of dragons
 
 These are the minimal requirements for a trigger to work as a CQC zone:
 
@@ -46,7 +46,7 @@ To help frequent use cases, Patrol zones can be "moved" to a given position, or 
 
 ###Configuration
 
-![Patrol Minimal requirements](https://bitbucket.org/_kami/404_ai/wiki/img/patrol_min.png "Patrol Minimal requirements")
+####here be pictures of dragons
 
 These are the minimal requirements for a trigger to work as a Patrol zone:
 
@@ -87,18 +87,18 @@ The difference between camp types are the number of groups spawned and when they
 
 These are the minimal requirements for a trigger to work as a Camp zone:
 
-![Camp in editor](https://bitbucket.org/_kami/404_ai/wiki/img/camp_example.png "Camp in editor")
+####here be pictures of dragons
 
 Every camp zone must have at least one path. A path is a game logic that has at least 1 waypoint and is inside the camp's trigger area.
 
-![Path in editor](https://bitbucket.org/_kami/404_ai/wiki/img/path_example.png "Path in editor")
+####here be pictures of dragons
 
 By default paths allow infantry, technicals and armour to use them. To limit the usage of a path by group type:
 
 * **Initialization:** ```this setVariable ["usedBy", [x,y,z]];```, where:
     * ```x```, ```y```, ```z``` set if infantry, thecnicals and armour can take this path. ```true``` for allowing and ```false``` for disallowing path usage.
 
-![Camp Minimal requirements](https://bitbucket.org/_kami/404_ai/wiki/img/camp_min.png "Camp Minimal requirements")
+####here be pictures of dragons
 
 * **Text:** Must be ```camp```, else it won't be recognized as Camp zone.
 * **On Act.:** Must have the statement ```[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd]]] call adm_common_fnc_setConfig;```, where:
