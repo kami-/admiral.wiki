@@ -1,0 +1,24 @@
+Side realations determine if the different ArmA sides are friendly or hostile to each other. Admiral uses these relations for different things, like caching, reinforcing and force firing CQC units.
+
+### Default relations
+* BLUFOR is friendly towards INDFOR and CIVILIAN
+* BLUFOR is hostile towards OPFOR
+* OPFOR is friendly towards CIVILIAN
+* OPFOR is hostile towards BLUFOR and INDFOR
+* INDFOR is friendly towards BLUFOR
+* INDFOR is hostile towards OPFOR
+* CIVILIAN is friendly towards BLUFOR, OPFOR and INDFOR
+
+### Changing default relations
+To change the default side relations you must edit function `adm_settings_fnc_setSideRelations` in `settings.sqf`.
+For example if you want to make INDFOR hostile towards BLUFOR you would do this:
+```
+adm_settings_fnc_setSideRelations = {
+    [SIDE_WEST, SIDE_IND] call adm_api_setEnemy;
+    [SIDE_IND, SIDE_WEST] call adm_api_setEnemy;
+};
+```
+
+`[SIDE_WEST, SIDE_IND] call adm_api_setEnemy;` call makes BLUFOR hostile towards INDFOR, and `[SIDE_IND, SIDE_WEST] call adm_api_setEnemy;` makes INDFOR hostile towards BLUFOR.
+
+Side relations can be changed during mission, but be aware that it will **ONLY** have effect for the newly spawned groups.
