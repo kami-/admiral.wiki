@@ -20,5 +20,6 @@ adm_settings_fnc_setSideRelations = {
 ```
 
 `[SIDE_WEST, SIDE_IND] call adm_api_setEnemy;` call makes BLUFOR hostile towards INDFOR, and `[SIDE_IND, SIDE_WEST] call adm_api_setEnemy;` makes INDFOR hostile towards BLUFOR.
+Do not use the ArmA side names, instead always use `SIDE_WEST`, `SIDE_EAST`, `SIDE_IND`, `SIDE_CIV`.
 
 Side relations can be changed during mission, but be aware that it will **ONLY** have effect for the newly spawned groups.
