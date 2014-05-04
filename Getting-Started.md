@@ -20,23 +20,25 @@ CQC uses building positions, to place units inside buildings. These are defined 
 
 ###Configuration
 
-![Basic CQC configuration](https://i.imgflip.com/80dd0.jpg)
+![Basic CQC configuration](http://i.imgur.com/edbzjJA.png)
 
 These are the minimal requirements for a trigger to work as a CQC zone:
 
 * **Axes:** Must be **below 500**, otherwise there's a chance that CQC triggers won't initialize properly.
 * **Text:** Must be `cqc`, else it won't be recognized as CQC zone.
 * **Trigger activation:** An SQF expression that can be evaluated to `true` or `false`. Activates the zone and start spawning the units. Read about it [here](TriggerActivation.md).
-* **On Act.:** Must have the statement `[thisTrigger, [["pool", x]]] call adm_common_fnc_setConfig;`, where:
+* **On Act.:** Must have the statement `[thisTrigger, [["pool", x]]] call adm_api_fnc_initZone;`, where:
     * `x` is the **MAXIMUM** number of units that can spawn.
 
 These are the additional config entries that you can use to customise the CQC zones further:
 
-* **Minimum height:** Minimum height can be specified to force units to only spawn above `h` metres using entry `["minHeight", h]`. Remember, if there are no positions
+* **Minimum height:** Minimum height can be specified to force units to only spawn above `h` metres using entry `["minHeight", h]`. If there are no positions above the given height in a building, no units will be spawned there.
+* **Unit template:** Using entry `["unitTemplate", t]` will override the base unit template class with `t`. More about it [here](https://github.com/kami-/admiral/wiki/Unit-Templates#ingame-usage).
 
 Examples:
-* **With minimum height:** `[thisTrigger, [["pool", 20], ["minHeight", 2]]] call adm_common_fnc_setConfig;`
-* **Without minimum height:** `[thisTrigger, [["pool", 18]]] call adm_common_fnc_setConfig;`
+* **With minimum height:** `[thisTrigger, [["pool", 20], ["minHeight", 2]]] call adm_api_fnc_initZone;`
+* **Without minimum height:** `[thisTrigger, [["pool", 18]]] call adm_api_fnc_initZone;`
+* **With unit template:** `[thisTrigger, [["pool", 20], ["unitTemplate", "USMC_Woodland"]]] call adm_api_fnc_initZone;`
 
 ##Patrol
 
@@ -52,12 +54,12 @@ These are the minimal requirements for a trigger to work as a Patrol zone:
 
 * **Text:** Must be `patrol`, else it won't be recognized as Patrol zone.
 * **Trigger activation:** An SQF expression that can be evaluated to `true` or `false`. Activates the zone and start spawning the units. Read about it [here](TriggerActivation.md).
-* **On Act.:** Must have the statement `[thisTrigger, [["pool", [x,y,z]]]] call adm_common_fnc_setConfig;`, where:
+* **On Act.:** Must have the statement `[thisTrigger, [["pool", [x,y,z]]]] call adm_api_fnc_initZone;`, where:
     * `x`, `y`, `z` are the number of infantry, technical and armour groups that will be spawned.
 
 Examples:
-* **Infantry only:** `[thisTrigger, [["pool", [10, 0, 0]]]] call adm_common_fnc_setConfig;`
-* **A bit of everything:** `[thisTrigger, [["pool", [3, 2, 1]]]] call adm_common_fnc_setConfig;`
+* **Infantry only:** `[thisTrigger, [["pool", [10, 0, 0]]]] call adm_api_fnc_initZone;`
+* **A bit of everything:** `[thisTrigger, [["pool", [3, 2, 1]]]] call adm_api_fnc_initZone;`
 
 ###Move
 
@@ -101,7 +103,7 @@ By default paths allow infantry, technicals and armour to use them. To limit the
 ####here be pictures of dragons
 
 * **Text:** Must be ```camp```, else it won't be recognized as Camp zone.
-* **On Act.:** Must have the statement ```[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd]]] call adm_common_fnc_setConfig;```, where:
+* **On Act.:** Must have the statement ```[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd]]] call adm_api_fnc_initZone;```, where:
     * ```t``` is the camp type and can be either ```periodic```, ```ondemand``` or ```random```.
     * ```px```, ```py```, ```pz``` are the number of infantry, technical and armour groups that will be spawned. If you want infinite number of groups use ```[-1, -1, -1]```.
     * ```wx```, ```wy```, ```wz``` are the number of infantry, technical and armour groups that will be spawned in one wave.
@@ -113,9 +115,9 @@ Each camp type has additional requirements to work correctly.
 
 Groups spawn after given time elapsed.
 
-* **On Act.:** Statement ```[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd]]] call adm_common_fnc_setConfig;```  
+* **On Act.:** Statement ```[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd]]] call adm_api_fnc_initZone;```  
 must have additional arguments  
-```[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd], ["groupDelay", [gx,gy,gz]]]] call adm_common_fnc_setConfig;```
+```[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd], ["groupDelay", [gx,gy,gz]]]] call adm_api_fnc_initZone;```
     * ```gx```, ```gy```, ```gz``` are the delays between infantry, technical and armour group spawns.
     
 #### Ondemand
@@ -128,9 +130,9 @@ Ondemand doesn't require additional arguments.
 
 Group types have different chances to spawn. If a group type can spawn, the number of actual groups spawned is randomized between 0 and the wave size.
 
-* **On Act.:** Statement ```[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd]]] call adm_common_fnc_setConfig;```  
+* **On Act.:** Statement ```[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd]]] call adm_api_fnc_initZone;```  
 must have additional arguments  
-```[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd], ["spawnChance", [sx,sy,sz]]]] call adm_common_fnc_setConfig;```
+```[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd], ["spawnChance", [sx,sy,sz]]]] call adm_api_fnc_initZone;```
     * ```sx```, ```sy```, ```sz``` are the chances of infantry, technical and armour groups spawning in percentage.
 
 ###Disable
