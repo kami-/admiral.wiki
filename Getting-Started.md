@@ -48,7 +48,7 @@ To help frequent use cases, Patrol zones can be "moved" to a given position, or 
 
 ###Configuration
 
-![Basic patrol configuration](https://i.imgflip.com/80dd0.jpg)
+![Basic patrol configuration](http://i.imgur.com/KFfw9pD.png)
 
 These are the minimal requirements for a trigger to work as a Patrol zone:
 
@@ -57,27 +57,32 @@ These are the minimal requirements for a trigger to work as a Patrol zone:
 * **On Act.:** Must have the statement `[thisTrigger, [["pool", [x,y,z]]]] call adm_api_fnc_initZone;`, where:
     * `x`, `y`, `z` are the number of infantry, technical and armour groups that will be spawned.
 
+These are the additional config entries that you can use to customise the CQC zones further:
+
+* **Unit template:** Using entry `["unitTemplate", t]` will override the base unit template class with `t`. More about it [here](https://github.com/kami-/admiral/wiki/Unit-Templates#ingame-usage).
+
 Examples:
 * **Infantry only:** `[thisTrigger, [["pool", [10, 0, 0]]]] call adm_api_fnc_initZone;`
 * **A bit of everything:** `[thisTrigger, [["pool", [3, 2, 1]]]] call adm_api_fnc_initZone;`
+* **With unit template:** `[thisTrigger, [["pool", [0, 0, 1]], ["unitTemplate", "RU_Woodland"]]] call adm_api_fnc_initZone;`
 
 ###Move
 
-Calling the function `[_zone, _position, _triggerArea] call adm_patrol_fnc_moveZone` will move the zone to `_position`. `_triggerArea` will change the shape and size of the zone, but can be omitted. The trigger area format is the same as [triggerArea](https://community.bistudio.com/wiki/triggerArea) used for editor triggers. Moving the zone will create new waypoints for the zone's groups at the new position. If you want a zone to follow a player/unit, use "follow" instead of moving the zone manually, becasue follow is more efficient.
+Calling the function `[_zone, _position, _triggerArea] call adm_api_fnc_moveZone` will move the zone to `_position`. `_triggerArea` will change the shape and size of the zone, but can be omitted. The trigger area format is the same as [triggerArea](https://community.bistudio.com/wiki/triggerArea) used for editor triggers. Moving the zone will create new waypoints for the zone's groups at the new position. If you want a zone to follow a player/unit, use "follow" instead of moving the zone manually, becasue follow is more efficient.
 
 Example:
-* **Move zone to player:** Given you have the zone named `move_zone`, `[move_zone, position player] call adm_patrol_fnc_moveZone`
-* **Move zone to concrete position with triggerArea:** Given you have the zone named `square_zone`, the position at `[100.5, 214.1, 1]` and you want a 500 metres square, `[square_zone, [100.5, 214.1, 1], [500, 500, 0, true]] call adm_patrol_fnc_moveZone`
+* **Move zone to player:** Given you have the zone named `move_zone`, `[move_zone, position player] call adm_api_fnc_moveZone`
+* **Move zone to concrete position with triggerArea:** Given you have the zone named `square_zone`, the position at `[100.5, 214.1, 1]` and you want a 500 metres square, `[square_zone, [100.5, 214.1, 1], [500, 500, 0, true]] call adm_api_fnc_moveZone`
 
 ###Follow
 
-Calling the function `[_zone,_object,_delay,_triggerArea] call adm_patrol_fnc_followZone` will make the zone follow the given `_object`. _delay is the time elapsed between zone position updates (Keep delay as high as possible). `_triggerArea` will change the shape and size of the zone, but can be omitted. The trigger area format is the same as [triggerArea](https://community.bistudio.com/wiki/triggerArea) used for editor triggers. The zone's groups will follow the `_object`.
+Calling the function `[_zone,_object,_delay,_triggerArea] call adm_api_fnc_followZone` will make the zone follow the given `_object`. _delay is the time elapsed between zone position updates (Keep delay as high as possible). `_triggerArea` will change the shape and size of the zone, but can be omitted. The trigger area format is the same as [triggerArea](https://community.bistudio.com/wiki/triggerArea) used for editor triggers. The zone's groups will follow the `_object`.
 
-To stop a zone from following an object use ```[_zone] call adm_patrol_fnc_stopFollowZone```.
+To stop a zone from following an object use ```[_zone] call adm_api_fnc_stopFollowZone```.
 
 Example:
-* **Make zone follow player every 2 minutes:** Given you have the zone named `follow_zone`, `[follow_zone, player, 180] call adm_patrol_fnc_followZone`
-* **Make zone follow a vehicle every minute with triggerArea:** Given you have the zone named `vehicle_zone`, the vehicle names 'follow_me' and you want a 400 metres circle, `[square_zone, follow_me, 60, [200, 200, 0, false]] call adm_patrol_fnc_moveZone`
+* **Make zone follow player every 2 minutes:** Given you have the zone named `follow_zone`, `[follow_zone, player, 180] call adm_api_fnc_followZone`
+* **Make zone follow a vehicle every minute with triggerArea:** Given you have the zone named `vehicle_zone`, the vehicle names 'follow_me' and you want a 400 metres circle, `[square_zone, follow_me, 60, [200, 200, 0, false]] call adm_api_fnc_moveZone`
 * **Stop follow zone:** Given you have the zone named `stop_me_zone`, `[stop_me_zone] call adm_patrol_fnc_stopFollowZone`
 
 ##Camps
@@ -89,7 +94,7 @@ The difference between camp types are the number of groups spawned and when they
 
 These are the minimal requirements for a trigger to work as a Camp zone:
 
-![Basic pathconfiguration](https://i.imgflip.com/80dd0.jpg)
+![Basic path configuration](https://i.imgflip.com/80dd0.jpg)
 
 Every camp zone must have at least one path. A path is a game logic that has at least 1 waypoint and is inside the camp's trigger area.
 
