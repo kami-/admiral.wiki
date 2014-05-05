@@ -87,16 +87,15 @@ Example:
 
 ##Camps
 
-Used for spawning multiple waves of AI. There are three types of camps. Periodic, ondemand and random. All of them use the same basic camp mechanic. Spawned groups will randomly choose from the available paths and follow it. Every path has an patrol zone at their last waypoint. When a group reaches the end of a path, it will start patrolling at the end zone.
-The difference between camp types are the number of groups spawned and when they are spawned.
+Used for spawning multiple waves of AI. There are three types of camps, `periodic`, `ondemand` and `random`. Camps have waypoints that spawned groups will randomly choose from and follow. When a group reaches the end of the waypoints it will start patrolling the area. Additionally AI will react to enemy based on their numbers and composition with [behavior system](Behavior.md). Infantry, technicals and armour can be spawned by the zones. Spawned units are selected from the [unitType array](UnitTypes.md).
 
 ###Configuration
 
-These are the minimal requirements for a trigger to work as a Camp zone:
+These are the minimal requirements for a trigger to work as a Camp zone, but each camp type can have additional requirements:
 
 ![Basic path configuration](https://i.imgflip.com/80dd0.jpg)
 
-Every camp zone must have at least one path. A path is a game logic that has at least 1 waypoint and is inside the camp's trigger area. By default paths allow infantry, technicals and armour to use them. To limit the usage of a path by group type:
+Every camp zone must have at least one "path". A "path" is a game logic placed inside the camp's trigger area and has at least 1 waypoint. By default "paths" allow infantry, technicals and armour groups to use them, but can be limited by group type:
 
 * **Initialization:** `this setVariable ["usedBy", [x,y,z]];`, where:
     * `x`, `y`, `z` set if infantry, thecnicals and armour can take this path. `true` for allowing and `false` for disallowing path usage.
@@ -106,12 +105,11 @@ Every camp zone must have at least one path. A path is a game logic that has at 
 * **Text:** Must be `camp`, else it won't be recognized as Camp zone.
 * **Trigger activation:** An SQF expression that can be evaluated to `true` or `false`. Activates the zone and start spawning the units. Read about it [here](TriggerActivation.md).
 * **On Act.:** Must have the statement `[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd]]] call adm_api_fnc_initZone;`, where:
-    * `t` is the camp type and can be either `periodic`, `ondemand` or `random`.
+    * `t` is the camp type and must be either `periodic`, `ondemand` or `random`.
     * `px`, `py`, `pz` are the number of infantry, technical and armour groups that will be spawned. If you want infinite number of groups use `[-1, -1, -1]`.
     * `wx`, `wy`, `wz` are the number of infantry, technical and armour groups that will be spawned in one wave.
-    * `cd` is the delay between checks to spawn a wave.
+    * `cd` is the delay in seconds between updates.
 
-Each camp type has additional requirements to work correctly.
 
 #### Periodic
 
