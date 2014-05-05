@@ -14,7 +14,7 @@ Currently there are 3 types of zones, CQC for urban environments, Camps for rein
 
 ##CQC
 
-Used for urban combat. AI will spawn inside buildings and react to player presence. By default CQC AI is forced to look and fire at the closest enemy, if their line of sight is not blocked. This functionality significantly increases the reaction time of the AI, but it can be turned off. The spawned infantry should stay at their spawn position, but they may move around. Spawned units are selected from the file [unitType array](UnitTypes.md). Only infantry can be spawned with the CQC zones.
+Used for urban combat. AI will spawn inside buildings and react to player presence. By default CQC AI is forced to look and fire at the closest enemy, if their line of sight is not blocked. This functionality significantly increases the reaction time of the AI, but it can be turned off. The spawned infantry should stay at their spawn position, but they may move around. Spawned units are configured in the [unit template file](https://github.com/kami-/admiral/wiki/Unit-Templates). Only infantry can be spawned with the CQC zones.
 
 CQC uses building positions, to place units inside buildings. These are defined as part of the building model. If the creator of the model didn't define any positions, CQC can't spawn any units inside that building.
 
@@ -42,7 +42,7 @@ Examples:
 
 ##Patrol
 
-Used for patrolling an area. AI will follow randomly generated waypoints in the zone area and react to enemy presence. Additionally AI will react to enemy based on their numbers and composition with [behavior system](Behavior.md). Infantry, technicals and armour can be spawned by the zones. Spawned units are selected from the [unitType array](UnitTypes.md).
+Used for patrolling an area. AI will follow randomly generated waypoints in the zone area and react to enemy presence. Additionally AI will react to enemy based on their numbers and composition with [behavior system](Behavior.md). Infantry, technicals and armour can be spawned by the zones. Spawned units are configured in the [unit template file](https://github.com/kami-/admiral/wiki/Unit-Templates).
 
 To help frequent use cases, Patrol zones can be "moved" to a given position, or can "follow" a given object.
 
@@ -87,7 +87,7 @@ Example:
 
 ##Camps
 
-Used for spawning multiple waves of AI. There are three types of camps, `periodic`, `ondemand` and `random`. Camps have waypoints that spawned groups will randomly choose from and follow. When a group reaches the end of the waypoints it will start patrolling the area. Additionally AI will react to enemy based on their numbers and composition with [behavior system](Behavior.md). Infantry, technicals and armour can be spawned by the zones. Spawned units are selected from the [unitType array](UnitTypes.md).
+Used for spawning multiple waves of AI. There are three types of camps, `periodic`, `ondemand` and `random`. Camps have waypoints that spawned groups will randomly choose from and follow. When a group reaches the end of the waypoints it will start patrolling the area. Additionally AI will react to enemy based on their numbers and composition with [behavior system](Behavior.md). Infantry, technicals and armour can be spawned by the zones. Spawned units are configured in the [unit template file](https://github.com/kami-/admiral/wiki/Unit-Templates).
 
 ###Configuration
 
