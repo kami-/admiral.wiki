@@ -1,3 +1,14 @@
+##v0.6.0
+* *[Feature]* - [Unit templates](https://github.com/kami-/admiral/wiki/Unit-Templates) instead of unit type arrays.
+* *[Feature]* - Support for multiple sides in a mission.
+* *[Fix]* - CQC unit numbers are counted correctly.
+* *[Feature]* - Added [Side relations](https://github.com/kami-/admiral/wiki/Side-relations).
+* *[Feature]* - Added API.
+* *[Fix [#6](https://github.com/kami-/admiral/issues/6)]* - Fixed behavior waypoint deletion issue.
+* *[Enhancement]* - Added more settings variables for AI skills.
+* *[Enhancement]* - Renamed and added new settings variables.
+
+
 ##v0.5.0-alpha
 * *[Enhancement]* - Nerfed AI skills a little.
 * *[Enhancement]* - Combat behavior (calling reinforcement) for Camp and Patrol groups.
