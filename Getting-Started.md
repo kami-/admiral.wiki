@@ -26,7 +26,7 @@ These are the minimal requirements for a trigger to work as a CQC zone:
 
 * **Axes:** Must be **below 500**, otherwise there's a chance that CQC triggers won't initialize properly.
 * **Text:** Must be `cqc`, else it won't be recognized as CQC zone.
-* **Trigger activation:** An SQF expression that can be evaluated to `true` or `false`. Activates the zone and start spawning the units. Read about it [here](TriggerActivation.md).
+* **Condition:** An SQF expression that can be evaluated to `true` or `false`. Activates the zone and start spawning the units. Read about it [here](https://github.com/kami-/admiral/wiki/Trigger-Condition).
 * **On Act.:** Must have the statement `[thisTrigger, [["pool", x]]] call adm_api_fnc_initZone;`, where:
     * `x` is the **MAXIMUM** number of units that can spawn.
 
@@ -53,7 +53,7 @@ To help frequent use cases, Patrol zones can be "moved" to a given position, or 
 These are the minimal requirements for a trigger to work as a Patrol zone:
 
 * **Text:** Must be `patrol`, else it won't be recognized as Patrol zone.
-* **Trigger activation:** An SQF expression that can be evaluated to `true` or `false`. Activates the zone and start spawning the units. Read about it [here](TriggerActivation.md).
+* **Condition:** An SQF expression that can be evaluated to `true` or `false`. Activates the zone and start spawning the units. Read about it [here](https://github.com/kami-/admiral/wiki/Trigger-Condition).
 * **On Act.:** Must have the statement `[thisTrigger, [["pool", [x,y,z]]]] call adm_api_fnc_initZone;`, where:
     * `x`, `y`, `z` are the number of infantry, technical and armour groups that will be spawned.
 
@@ -103,7 +103,7 @@ Every camp zone must have at least one "path". A "path" is a game logic placed i
 ![Basic camp configuration](http://i.imgur.com/Xnj9B3c.png)
 
 * **Text:** Must be `camp`, else it won't be recognized as Camp zone.
-* **Trigger activation:** An SQF expression that can be evaluated to `true` or `false`. Activates the zone and start spawning the units. Read about it [here](TriggerActivation.md).
+* **Condition:** An SQF expression that can be evaluated to `true` or `false`. Activates the zone and start spawning the units. Read about it [here](https://github.com/kami-/admiral/wiki/Trigger-Condition).
 * **On Act.:** Must have the statement `[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd]]] call adm_api_fnc_initZone;`, where:
     * `t` is the camp type and must be either `periodic`, `ondemand` or `random`.
     * `px`, `py`, `pz` are the number of infantry, technical and armour groups that will be spawned. If you want infinite number of groups use `[-1, -1, -1]`.
