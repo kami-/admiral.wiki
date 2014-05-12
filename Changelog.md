@@ -1,3 +1,8 @@
+##v0.6.1
+* *[Fix]* - CQC forceFire loop performance hit
+* *[Fix]* - Behavior side related fix
+
+
 ##v0.6.0
 * *[Feature]* - [Unit templates](https://github.com/kami-/admiral/wiki/Unit-Templates) instead of unit type arrays.
 * *[Feature]* - Support for multiple sides in a mission.
