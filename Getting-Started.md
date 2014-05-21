@@ -136,7 +136,7 @@ Zone tries to spawn a wave at every `x` seconds, where `x` is the camp delay (de
     * `sx`, `sy`, `sz` are the chances of infantry, technical and armour groups spawning given in percentage.
 
 Examples:
-* **** `[thisTrigger, [["type", t],["pool", [0,0,5]],["wave", [wx,wy,wz]],["campDelay", cd], ["spawnChance", [sx,sy,sz]]]] call adm_api_fnc_initZone;`
+* **Random bit of everything, infantry 75%, techincals 40%, armour 10% chance** `[thisTrigger, [["type", t],["pool", [5,2,2]],["wave", [2,1,1]], ["spawnChance", [75,40,10]]]] call adm_api_fnc_initZone;`
 
 
 ### Disable
