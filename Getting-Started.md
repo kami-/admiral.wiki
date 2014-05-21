@@ -104,36 +104,44 @@ Every camp zone must have at least one "path". A "path" is a game logic placed i
 
 * **Text:** Must be `camp`, else it won't be recognized as Camp zone.
 * **Condition:** An SQF expression that can be evaluated to `true` or `false`. Activates the zone and start spawning the units. Read about it [here](https://github.com/kami-/admiral/wiki/Trigger-Condition).
-* **On Act.:** Must have the statement `[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd]]] call adm_api_fnc_initZone;`, where:
+* **On Act.:** Must have the statement `[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]]]] call adm_api_fnc_initZone;`, where:
     * `t` is the camp type and must be either `periodic`, `ondemand` or `random`.
-    * `px`, `py`, `pz` are the number of infantry, technical and armour groups that will be spawned. If you want infinite number of groups use `[-1, -1, -1]`.
-    * `wx`, `wy`, `wz` are the number of infantry, technical and armour groups that will be spawned in one wave.
-    * `cd` is the delay in seconds between updates.
-
+    * `px`, `py`, `pz` are the number of infantry, technical and armour groups that will be spawned. If you want infinite number of groups use `[-1, -1, -1]` (Infinite number of groups are **NOT** recommended for Periodic and Random camps).
 
 #### Periodic
 
-Groups spawn after given time elapsed.
+Waves spawn after given time has elapsed.
 
-* **On Act.:** Statement `[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd]]] call adm_api_fnc_initZone;`  
-must have additional arguments  
-`[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd], ["groupDelay", [gx,gy,gz]]]] call adm_api_fnc_initZone;`
-    * `gx`, `gy`, `gz` are the delays between infantry, technical and armour group spawns.
+* **On Act.:** `[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]], ["groupDelay", [gx,gy,gz]]]] call adm_api_fnc_initZone;`
+    * `gx`, `gy`, `gz` are the delays between waves. Group delays are multiples of 10 seconds (the default camp delay). For example group delays [6, 10, 12] mean, 60/100/120 seconds delay between infantry/technical/armour waves. 
+
+Examples:
+* **Infantry only with 1 minute delay:** `[thisTrigger, [["type", t],["pool", [10,0,0]],["wave", [2,0,0]], ["groupDelay", [6,0,0]]]] call adm_api_fnc_initZone;`
+* **A bit of everything:** `[thisTrigger, [["type", t],["pool", [8,4,2]],["wave", [1,1,1]], ["groupDelay", [6,12,18]]]] call adm_api_fnc_initZone;`
 
 #### Ondemand
 
-Wave determines the number of groups to be alive at any time. If a group dies the zone will respawn that group from the pool.
+Zone tries to spawn a wave and check for dead groups at every `x` seconds, where `x` is the camp delay (default 10 seconds). Wave size determines the number of groups to be alive at any time. If a group dies, the zone will respawn that group from the pool at the next camp update.
 
-Ondemand doesn't require additional arguments.
+Ondemand doesn't require additional configuration.
+
+Examples:
+* **Steady supply of infantry and technicals, till end of mission:** `[thisTrigger, [["type", t],["pool", [-1,-1,0]],["wave", [4,1,0]]]] call adm_api_fnc_initZone;`
 
 #### Random
 
-Group types have different chances to spawn. If a group type can spawn, the number of actual groups spawned is randomized between 0 and the wave size.
+Zone tries to spawn a wave at every `x` seconds, where `x` is the camp delay (default 10 seconds). The chance of groups and the number of groups spawned are random. If a group type can spawn, the number of actual groups spawned is randomized between 0 and the wave size.
 
-* **On Act.:** Statement `[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd]]] call adm_api_fnc_initZone;`  
-must have additional arguments  
-`[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd], ["spawnChance", [sx,sy,sz]]]] call adm_api_fnc_initZone;`
-    * `sx`, `sy`, `sz` are the chances of infantry, technical and armour groups spawning in percentage.
+* **On Act.:** `[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd], ["spawnChance", [sx,sy,sz]]]] call adm_api_fnc_initZone;`
+    * `sx`, `sy`, `sz` are the chances of infantry, technical and armour groups spawning given in percentage.
 
-###Disable
-To disable a camp zone use `[_zone] call adm_api_fnc_disableCamp`.
+Examples:
+* **** `[thisTrigger, [["type", t],["pool", [0,0,5]],["wave", [wx,wy,wz]],["campDelay", cd], ["spawnChance", [sx,sy,sz]]]] call adm_api_fnc_initZone;`
+
+
+### Disable
+
+Calling the function `[_zone] call adm_api_fnc_disableCamp` will disable the camp zone. This will stop the spawning of waves. Currently there is no way to enable a camp after it has been disabled.
+
+Example:
+* **Disable camp:** Given you have the zone named `disable_me_camp`, `[disable_me_camp] call adm_api_fnc_followZone`
