@@ -1,3 +1,10 @@
+##v0.7.0
+* *[Fix]* - Group delay between periodic camp waves only updated infantry
+* *[Enhancement]* - Camp delay is set to constant 10 seconds.
+* *[Enhancement]* - Group delays are multiplied by camp delay.
+* *[Enhancement]* - Using LogBoook for static and runtime logging.
+
+
 ##v0.6.1
 * *[Fix]* - CQC forceFire loop performance hit
 * *[Fix]* - Behavior side related fix
