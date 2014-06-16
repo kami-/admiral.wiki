@@ -1,12 +1,17 @@
 #Install
 
-Copy the `admiral/` folder to the mission's root directory. Insert this code snippet at the end of `init.sqf`:
+* Copy the `admiral/` folder to the mission's root directory.
+* Insert this code snippet at the end of `init.sqf`:
+
 ```
 // The default player names of headless client. If your HC has a different name, add it to the array below and uncomment it.
 //adm_hc_defaultNames = ["HC", "HeadlessClient"];
 
 call compile preProcessFileLineNumbers "admiral\admiral_init.sqf";
 ```
+
+* **ONLY FOR Arma 2: In the Editor, place the 'Functions' module on the map.**
+* Insert `#include admiral\unit_templates.h` line into the `description.ext` file.
 
 #Using zones
 
