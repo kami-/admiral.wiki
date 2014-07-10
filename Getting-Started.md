@@ -11,7 +11,7 @@ call compile preProcessFileLineNumbers "admiral\admiral_init.sqf";
 ```
 
 * **ONLY FOR Arma 2: In the Editor, place the 'Functions' module on the map.**
-* Insert `#include admiral\unit_templates.h` line into the `description.ext` file.
+* Insert `#include "admiral\unit_templates.h"` line into the `description.ext` file.
 
 #Using zones
 
