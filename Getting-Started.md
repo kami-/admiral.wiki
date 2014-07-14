@@ -149,4 +149,4 @@ Examples:
 Calling the function `[_zone] call adm_api_fnc_disableCamp` will disable the camp zone. This will stop the spawning of waves. Currently there is no way to enable a camp after it has been disabled.
 
 Example:
-* **Disable camp:** Given you have the zone named `disable_me_camp`, `[disable_me_camp] call adm_api_fnc_followZone`
+* **Disable camp:** Given you have the zone named `disable_me_camp`, `[disable_me_camp] call adm_api_fnc_disableCamp`
