@@ -117,12 +117,12 @@ Every camp zone must have at least one "path". A "path" is a game logic placed i
 
 Waves spawn after given time has elapsed.
 
-* **On Act.:** `[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]], ["groupDelay", [gx,gy,gz]]]] call adm_api_fnc_initZone;`
+* **On Act.:** `[thisTrigger, [["type", "periodic"],["pool", [px,py,pz]],["wave", [wx,wy,wz]], ["groupDelay", [gx,gy,gz]]]] call adm_api_fnc_initZone;`
     * `gx`, `gy`, `gz` are the delays between waves. Group delays are multiples of 10 seconds (the default camp delay). For example group delays [6, 10, 12] mean, 60/100/120 seconds delay between infantry/technical/armour waves. 
 
 Examples:
-* **Infantry only with 1 minute delay:** `[thisTrigger, [["type", t],["pool", [10,0,0]],["wave", [2,0,0]], ["groupDelay", [6,0,0]]]] call adm_api_fnc_initZone;`
-* **A bit of everything:** `[thisTrigger, [["type", t],["pool", [8,4,2]],["wave", [1,1,1]], ["groupDelay", [6,12,18]]]] call adm_api_fnc_initZone;`
+* **Infantry only with 1 minute delay:** `[thisTrigger, [["type", "periodic"],["pool", [10,0,0]],["wave", [2,0,0]], ["groupDelay", [6,0,0]]]] call adm_api_fnc_initZone;`
+* **A bit of everything:** `[thisTrigger, [["type", "periodic"],["pool", [8,4,2]],["wave", [1,1,1]], ["groupDelay", [6,12,18]]]] call adm_api_fnc_initZone;`
 
 #### Ondemand
 
@@ -131,17 +131,17 @@ Zone tries to spawn a wave and check for dead groups at every `x` seconds, where
 Ondemand doesn't require additional configuration.
 
 Examples:
-* **Steady supply of infantry and technicals, till end of mission:** `[thisTrigger, [["type", t],["pool", [-1,-1,0]],["wave", [4,1,0]]]] call adm_api_fnc_initZone;`
+* **Steady supply of infantry and technicals, till end of mission:** `[thisTrigger, [["type", "ondemand"],["pool", [-1,-1,0]],["wave", [4,1,0]]]] call adm_api_fnc_initZone;`
 
 #### Random
 
 Zone tries to spawn a wave at every `x` seconds, where `x` is the camp delay (default 10 seconds). The chance of groups and the number of groups spawned are random. If a group type can spawn, the number of actual groups spawned is randomized between 0 and the wave size.
 
-* **On Act.:** `[thisTrigger, [["type", t],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd], ["spawnChance", [sx,sy,sz]]]] call adm_api_fnc_initZone;`
+* **On Act.:** `[thisTrigger, [["type", "random"],["pool", [px,py,pz]],["wave", [wx,wy,wz]],["campDelay", cd], ["spawnChance", [sx,sy,sz]]]] call adm_api_fnc_initZone;`
     * `sx`, `sy`, `sz` are the chances of infantry, technical and armour groups spawning given in percentage.
 
 Examples:
-* **Random bit of everything, infantry 75%, techincals 40%, armour 10% chance** `[thisTrigger, [["type", t],["pool", [5,2,2]],["wave", [2,1,1]], ["spawnChance", [75,40,10]]]] call adm_api_fnc_initZone;`
+* **Random bit of everything, infantry 75%, techincals 40%, armour 10% chance** `[thisTrigger, [["type", "random"],["pool", [5,2,2]],["wave", [2,1,1]], ["spawnChance", [75,40,10]]]] call adm_api_fnc_initZone;`
 
 
 ### Disable
