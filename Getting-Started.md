@@ -103,7 +103,7 @@ These are the minimal requirements for a trigger to work as a Camp zone, but eac
 Every camp zone must have at least one "path". A "path" is a game logic placed inside the camp's trigger area and has at least 1 waypoint. By default "paths" allow infantry, technicals and armour groups to use them, but can be limited by group type:
 
 * **Initialization:** `this setVariable ["usedBy", [x,y,z]];`, where:
-    * `x`, `y`, `z` set if infantry, thecnicals and armour can take this path. `true` for allowing and `false` for disallowing path usage.
+    * `x`, `y`, `z` set if infantry, technicals and armour can take this path. `true` for allowing and `false` for disallowing path usage.
 
 ![Basic camp configuration](http://i.imgur.com/Xnj9B3c.png)
 
