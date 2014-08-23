@@ -1,4 +1,4 @@
-Make sure you alaways have `adm_isInitialized` in your trigger condition. This ensures, that you aren't using Admiral before it's initiaized properly.
+Make sure you always have `adm_isInitialized` **first** in your trigger condition. This ensures, that you aren't using Admiral before it's initiaized properly.
 
 ### Active at start
 This is the standard way to activate a zone. Setting `Activation` to `None` and `Condition` to `adm_isInitialized`, will activate the trigger at mission start.
