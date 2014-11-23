@@ -12,6 +12,26 @@ call compile preProcessFileLineNumbers "admiral\admiral_init.sqf";
 
 * Insert `#include "admiral\unit_templates.h"` line into the `description.ext` file.
 
+
+#Zones
+
+Name|Value|Type|Requeired|Description
+---|---|---|---|---
+`name`|Valid global variable name|`all`|Yes|Similar to a trigger's name, the zone will be available as a global variable with the given name.
+`type`|`cqc`, `camp`, `patrol`|`all`|Yes|Sets the type of the zone.
+`position`|[Position array](https://community.bistudio.com/wiki/Position)|`all`|Yes|
+`area`|[Trigger area](https://community.bistudio.com/wiki/triggerArea)|`all`|Yes|
+`enabled`||`all`|No|
+`unitTemplate`|[Unit template](https://github.com/kami-/admiral/wiki/Unit-Templates)|`all`|Yes|
+`pool`||`all`|Yes|
+`zoneTemplate`|[Zone template](https://github.com/kami-/admiral/wiki/Zone-Templates)|`all`|Yes|
+`campType`|`onDemand`,`preiodic`,`random`|`camp`||
+`wave`||`camp`||
+`campDelay`||`camp`||
+`groupDelay`||`preiodic`,`random`||
+`spawnChance`||`random`||
+`minHeight`|Number|`cqc`|No|The minimum height 
+
 #Using zones
 
 Currently there are 3 types of zones, CQC for urban environments, Camps for reinforcements/wave attacks and Patrol for patrolling a given area.
