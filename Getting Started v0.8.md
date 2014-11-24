@@ -1,3 +1,5 @@
+Admiral is a AI spawning suite that focuses on simplicity and performance.
+
 #Install
 
 * Copy the `admiral/` folder to the mission's root directory.
@@ -15,9 +17,27 @@ call compile preProcessFileLineNumbers "admiral\admiral_init.sqf";
 
 #Zones
 
+A zone is a object that spawns groups of infantry, technicals and armour. There are different types of zones, each trying to solve different problems.
+
+
+##Configuration
+
+A zone is configured with an array of config entries. An entry consists of a name and a value. Different zone types require different entries.
+
+* Example of entries: `[["name", "zone1"], ["type", "patrol"], ["pool", [3,1,0]]]`
+
+###Config Entries
+
+#####Name
+* Reqired: No
+* Types: All
+* Value: Valid global variable name
+* Description: Similar to a trigger's name, the zone will be available as a global variable with the given name. For example given the `["name", "patrol1"]` entry,  
+
+
 Name|Value|Type|Requeired|Description
 ---|---|---|---|---
-`name`|Valid global variable name|`all`|Yes|Similar to a trigger's name, the zone will be available as a global variable with the given name.
+`name`||`all`|Yes|
 `type`|`cqc`, `camp`, `patrol`|`all`|Yes|Sets the type of the zone.
 `position`|[Position array](https://community.bistudio.com/wiki/Position)|`all`|Yes|
 `area`|[Trigger area](https://community.bistudio.com/wiki/triggerArea)|`all`|Yes|
