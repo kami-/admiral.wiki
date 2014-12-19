@@ -1,4 +1,4 @@
-Admiral is a AI spawning suite that focuses on simplicity and performance.
+Admiral is an AI spawning suite that focuses on simplicity and performance.
 
 #Install
 
@@ -17,7 +17,7 @@ call compile preProcessFileLineNumbers "admiral\admiral_init.sqf";
 
 #Zones
 
-A zone is a object that spawns groups of infantry, technicals and armour. There are different types of zones, each trying to solve different problems.
+A zone is an object that spawns groups of infantry, technicals and armour. There are different types of zones, each trying to solve different problems.
 
 
 ##Configuration
@@ -29,24 +29,91 @@ A zone is configured with an array of config entries. An entry consists of a nam
 ###Config Entries
 
 #####Name
-* Reqired: No
-* Types: All
-* Value: Valid global variable name
-* Description: Similar to a trigger's name, the zone will be available as a global variable with the given name. For example given the `["name", "patrol1"]` entry,  
+* *Reqired:* No
+* *Types:* All
+* *Value:* Valid global variable name
+* *Description:* Similar to a trigger's name, the zone will be available as a global variable with the given name. For example given the `["name", "patrol1"]` entry, you will be able to reference the zone with `patrol1` global variable.
 
+#####`type`
+* *Reqired:* Yes
+* *Types:* All
+* *Value:* `cqc`, `patrol`, `camp`
+* *Default:* None
+* *Description:* Sets the type of the zone.
+
+#####`position`
+* *Reqired:* Yes
+* *Types:* All
+* *Value:* Valid [position](https://community.bistudio.com/wiki/Position)
+* *Default:* None
+* *Description:* Sets the center position of the zone, similiar to a trigger's position.
+
+#####`area`
+* *Reqired:* Yes
+* *Types:* All
+* *Value:* Valid [trigger area](https://community.bistudio.com/wiki/triggerArea)
+* *Default:* None
+* *Description:* Sets the shape and size of the zone, similiar to a trigger.
+
+#####`enabled`
+* *Reqired:* No
+* *Types:* All
+* *Value:* `true`, `false`
+* *Default:* `true`
+* *Description:* Does nothing for now.
+
+#####`unitTemplate`
+* *Reqired:* No
+* *Types:* All
+* *Value:* One of the available [unit templates](https://github.com/kami-/admiral/wiki/Unit-Templates);
+* *Default:* Based on zone type either `adm_camp_defaultUnitTemplate`, `adm_patrol_defaultUnitTemplate`or `adm_cqc_defaultUnitTemplate `
+* *Description:* Sets the [unit template](https://github.com/kami-/admiral/wiki/Unit-Templates) used by the zone.
+
+#####`pool`
+* *Reqired:* Yes
+* *Types:* All
+* *Value:* `[<infantry groups>, <technical groups>, <armour groups>]` for camp and patrol, `<infantry units>` for cqc
+* *Default:* None
+* *Description:* Sets the number of spawned groups by type for a camp or patrol zone, or sets the maximum number of units spawned by a cqc zone.
+
+#####`zoneTemplate`
+* *Reqired:* No
+* *Types:* All
+* *Value:* One of the available [zone templates](https://github.com/kami-/admiral/wiki/Zone-Templates);
+* *Default:* Based on zone type either `adm_camp_defaultZoneTemplate`, `adm_patrol_defaultZoneTemplate`or `adm_cqc_defaultzoneTemplate `
+* *Description:* Sets the [zone template](https://github.com/kami-/admiral/wiki/Zone-Templates) used by the zone.
+
+#####`campType`
+* *Reqired:* Yes
+* *Types:* `camp`
+* *Value:* `ondemand`, `periodic`, `random`
+* *Default:* None
+* *Description:* Sets the type of the camp zone.
+
+#####`wave`
+* *Reqired:* Yes
+* *Types:* `camp`
+* *Value:* `[<infantry groups>, <technical groups>, <armour groups>]`
+* *Default:* None
+* *Description:* Sets the number of groups spawned by a camp in a wave.
+
+#####`campDelay`
+* *Reqired:* No
+* *Types:* `camp`
+* *Value:* Number in seconds
+* *Default:* `10`
+* *Description:* A camp has to check if it can spawn a wave periodically. `campDelay` sets the delay in seconds between two checks. Setting this value too low can cause performance issues.
+
+#####`campDelay`
+* *Reqired:* No
+* *Types:* `periodic camp`, `random camp`
+* *Value:* `[<infantry groups>, <technical groups>, <armour groups>]`
+* *Default:* `10`
+* *Description:* A camp has to check if it can spawn a wave periodically. `campDelay` sets the delay in seconds between two checks. Setting this value too low can cause performance issues.
 
 Name|Value|Type|Requeired|Description
 ---|---|---|---|---
-`name`||`all`|Yes|
-`type`|`cqc`, `camp`, `patrol`|`all`|Yes|Sets the type of the zone.
-`position`|[Position array](https://community.bistudio.com/wiki/Position)|`all`|Yes|
-`area`|[Trigger area](https://community.bistudio.com/wiki/triggerArea)|`all`|Yes|
-`enabled`||`all`|No|
-`unitTemplate`|[Unit template](https://github.com/kami-/admiral/wiki/Unit-Templates)|`all`|Yes|
-`pool`||`all`|Yes|
-`zoneTemplate`|[Zone template](https://github.com/kami-/admiral/wiki/Zone-Templates)|`all`|Yes|
-`campType`|`onDemand`,`preiodic`,`random`|`camp`||
-`wave`||`camp`||
+
 `campDelay`||`camp`||
 `groupDelay`||`preiodic`,`random`||
 `spawnChance`||`random`||
