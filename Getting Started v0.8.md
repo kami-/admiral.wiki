@@ -12,7 +12,7 @@ Admiral is an AI spawning suite that focuses on simplicity and performance.
 call compile preProcessFileLineNumbers "admiral\admiral_init.sqf";
 ```
 
-* Insert `#include "admiral\unit_templates.h"` line into the `description.ext` file.
+* Insert `#include "admiral\admiral.h"` line into the `description.ext` file.
 
 
 #Zones
