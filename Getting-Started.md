@@ -25,7 +25,7 @@ CQC uses building positions, to place units inside buildings. These are defined 
 
 ###Configuration
 
-![Basic CQC configuration](http://i.imgur.com/edbzjJA.png)
+![Basic CQC configuration](http://i.imgur.com/g4R9dn9.png?2)
 
 These are the minimal requirements for a trigger to work as a CQC zone:
 
@@ -53,7 +53,7 @@ To help frequent use cases, Patrol zones can be "moved" to a given position, or 
 
 ###Configuration
 
-![Basic patrol configuration](http://i.imgur.com/KFfw9pD.png)
+![Basic patrol configuration](http://i.imgur.com/YyYlgIh.png)
 
 These are the minimal requirements for a trigger to work as a Patrol zone:
 
@@ -105,7 +105,7 @@ Every camp zone must have at least one "path". A "path" is a game logic placed i
 * **Initialization:** `this setVariable ["usedBy", [x,y,z]];`, where:
     * `x`, `y`, `z` set if infantry, technicals and armour can take this path. `true` for allowing and `false` for disallowing path usage.
 
-![Basic camp configuration](http://i.imgur.com/Xnj9B3c.png)
+![Basic camp configuration](http://i.imgur.com/qtwkDmB.png)
 
 * **Text:** Must be `camp`, else it won't be recognized as Camp zone.
 * **Condition:** An SQF expression that can be evaluated to `true` or `false`. Activates the zone and start spawning the units. Read about it [here](https://github.com/kami-/admiral/wiki/Trigger-Condition).
