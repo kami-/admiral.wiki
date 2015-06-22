@@ -1,3 +1,16 @@
+##v0.8.0
+* *[Enhancement]* - Addonized
+* *[Enhancement [#9](https://github.com/kami-/admiral/issues/9)]* - Debugging is automatically disabled in multiplayer
+* *[Feature]* - Zones are not tied to triggers. Can create zones from script.
+* *[Feature]* - Introduced zone templates for easier zone customization.
+* *[Feature [#25](https://github.com/kami-/admiral/issues/25)]* - Run code on Admiral [events](https://github.com/kami-/admiral/wiki/Events)
+* *[Feature]* - Custom arguments for unit template classnames
+* *[Feature]* - Debugging can be now enabled and disabled on the fly.
+* *[Fix [#13](https://github.com/kami-/admiral/issues/13)]* - Now removes Arma 3 NVGS.
+* *[Fix [#21](https://github.com/kami-/admiral/issues/21)]* - Correct number of crew is spawned for vehicles.
+* *[Removal]* - Removed caching until a less resource intensive solution is found.
+
+
 ##v0.7.0
 * *[Fix]* - Group delay between periodic camp waves only updated infantry
 * *[Enhancement]* - Camp delay is set to constant 10 seconds.
