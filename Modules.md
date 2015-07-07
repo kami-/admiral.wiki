@@ -102,7 +102,7 @@ From the list find ```Admiral```
 
 Now from the sub-menu select ```CQC Zone``` and you'll be greeted by the settings for your zone.
 
-![Patrol Settings](http://www.ark-group.org/files/admiral/cqc/cqc_settings.png)
+![CQC Settings](http://www.ark-group.org/files/admiral/cqc/cqc_settings.png)
 
 ###Zone Configurations
 
@@ -110,7 +110,7 @@ Now from the sub-menu select ```CQC Zone``` and you'll be greeted by the setting
 * *Reqired:* No
 * *Types:* All
 * *Value:* Valid global variable name
-* *Description:* Similar to a trigger's name, the zone will be available as a global variable with the given name. For example given the `["name", "patrol1"]` entry, you will be able to reference the zone with `patrol1` global variable.
+* *Description:* Similar to a trigger's name, the zone will be available as a global variable with the given name. For example given the `["name", "cqc1"]` entry, you will be able to reference the zone with `cqc1` global variable.
 
 #####Axis A + B
 * *Reqired:* Yes
@@ -168,7 +168,7 @@ If you want to specify the zone area you can ```synchronize``` the module to a t
 
 Press F7 or select ```modules``` from the side menu, now from the sub-menu select ```CQC Zone``` and specify the settings you want for the module, because you are syncing from a trigger you **don't** need to specify ```shape```, ```angle``` and ```axis``` they will be ignored!
 
-![Patrol Settings](http://www.ark-group.org/files/admiral/cqc/cqc_settings.png)
+![CQC Settings](http://www.ark-group.org/files/admiral/cqc/cqc_settings.png)
 
 Then press F5 or select ```synchronize``` from the editor menu and connect the zone to the module. 
 
