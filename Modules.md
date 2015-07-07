@@ -1,7 +1,17 @@
 Admiral 0.8 introduced modules in lieu of triggers for creating zones, this will walk you through the basics of setting them up.
 
 #Install
--- Notes per Getting started in 0.8
+* Copy the `admiral/` folder to the mission's root directory.
+* Insert this code snippet at the end of `init.sqf`:
+
+```
+// The default player names of headless client. If your HC has a different name, add it to the array below and uncomment it.
+//adm_hc_defaultNames = ["HC", "HeadlessClient"];
+
+call compile preProcessFileLineNumbers "admiral\admiral_init.sqf";
+```
+
+* Insert `#include "admiral\admiral.h"` line into the `description.ext` file.
 
 #Patrol Zones
 ## Standalone modules
