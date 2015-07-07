@@ -3,15 +3,6 @@ Admiral is an AI spawning suite that focuses on simplicity and performance.
 #Install
 
 * Copy the `admiral/` folder to the mission's root directory.
-* Insert this code snippet at the end of `init.sqf`:
-
-```
-// The default player names of headless client. If your HC has a different name, add it to the array below and uncomment it.
-//adm_hc_defaultNames = ["HC", "HeadlessClient"];
-
-call compile preProcessFileLineNumbers "admiral\admiral_init.sqf";
-```
-
 * Insert `#include "admiral\admiral.h"` line into the `description.ext` file.
 
 
