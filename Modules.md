@@ -116,7 +116,7 @@ Now from the sub-menu select ```CQC Zone``` and you'll be greeted by the setting
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
-* *Description:* The axis of the zone you want the module to create, example shows 100m by 1000m zone. **The maximum zone size for CQC is 400 by 400m.**
+* *Description:* The axis of the zone you want the module to create, example shows 100m by 100m zone. **The maximum zone size for CQC is 400 by 400m.**
 
 #####Angle
 * *Reqired:* Yes
