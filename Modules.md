@@ -102,7 +102,7 @@ From the list find ```Admiral```
 
 Now from the sub-menu select ```CQC Zone``` and you'll be greeted by the settings for your zone.
 
-![Patrol Settings](http://www.ark-group.org/files/admiral/patrol/cqc_settings.png)
+![Patrol Settings](http://www.ark-group.org/files/admiral/cqc/cqc_settings.png)
 
 ###Zone Configurations
 
