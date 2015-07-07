@@ -78,7 +78,9 @@ Press F7 or select ```modules``` from the side menu, now from the sub-menu selec
 
 ![Patrol Settings](http://www.ark-group.org/files/admiral/patrol/patrol_settings.png)
 
-Then press F5 or select ```synchronize``` from the editor menu and connect the zone to the module.
+Then press F5 or select ```synchronize``` from the editor menu and connect the zone to the module. 
+
+**Additional note:** You can synchronize multiple triggers to one module, each trigger will be a carbon copy of the others.
 
 ![Synced Trigger](http://www.ark-group.org/files/admiral/patrol/trigger_sync.png)
 
