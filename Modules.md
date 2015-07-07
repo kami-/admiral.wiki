@@ -136,7 +136,7 @@ Now from the sub-menu select ```CQC Zone``` and you'll be greeted by the setting
 * *Value:* Numerical
 * *Description:* The number of units spawned in the module area
 
-#####Pool
+#####Minumum Height
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
