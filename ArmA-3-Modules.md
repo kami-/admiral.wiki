@@ -71,15 +71,15 @@ Once you've set the modules to your liking you can start your mission and view t
 ![Debug View](http://www.ark-group.org/files/admiral/patrol/debug1.png)
 
 ## Synced modules
-If you want to specify the zone area you can ```synchronize``` the module to a trigger. To do this place a trigger and make sure the condition is set to ```true```. Specify any other values you want here such as ```shape```, ```angle``` and ```axis```.
+If you want to specify the zone area you can ```Synchronize``` the module to a trigger. To do this place a trigger and make sure the condition is set to ```true```. Specify any other values you want here such as ```shape```, ```angle``` and ```axis```.
 
 ![Trigger Settings](http://www.ark-group.org/files/admiral/patrol/trigger_settings.png)
 
-Press F7 or select ```modules``` from the side menu, now from the sub-menu select ```Patrol Zone``` and specify the settings you want for the module, because you are syncing from a trigger you **don't** need to specify ```shape```, ```angle``` and ```axis``` they will be ignored!
+Press F7 or select ```Modules``` from the side menu, now from the sub-menu select ```Patrol Zone``` and specify the settings you want for the module, because you are syncing from a trigger you **don't** need to specify ```shape```, ```angle``` and ```axis``` they will be ignored!
 
 ![Patrol Settings](http://www.ark-group.org/files/admiral/patrol/patrol_settings.png)
 
-Then press F5 or select ```synchronize``` from the editor menu and connect the zone to the module. 
+Then press F5 or select ```Synchronize``` from the editor menu and connect the zone to the module. 
 
 **Additional note:** You can synchronize multiple triggers to one module, each trigger will be a carbon copy of the others.
 
@@ -117,7 +117,7 @@ Now from the sub-menu select ```CQC Zone``` and you'll be greeted by the setting
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
-* *Description:* The axis of the zone you want the module to create, example shows 100m by 100m zone. **The maximum zone size for CQC is 400 by 400m.**
+* *Description:* The axis of the zone you want the module to create, example shows 100m by 100m zone. **The maximum zone size for CQC is 400m by 400m.**
 
 #####Angle
 * *Reqired:* Yes
@@ -163,15 +163,15 @@ Once you've set the modules to your liking you can start your mission and view t
 ![Debug View](http://www.ark-group.org/files/admiral/cqc/debug1.png)
 
 ## Synced modules
-If you want to specify the zone area you can ```synchronize``` the module to a trigger. To do this place a trigger and make sure the condition is set to ```true```. Specify any other values you want here such as ```shape```, ```angle``` and ```axis```.
+If you want to specify the zone area you can ```Synchronize``` the module to a trigger. To do this place a trigger and make sure the condition is set to ```true```. Specify any other values you want here such as ```shape```, ```angle``` and ```axis```.
 
 ![Trigger Settings](http://www.ark-group.org/files/admiral/patrol/trigger_settings.png)
 
-Press F7 or select ```modules``` from the side menu, now from the sub-menu select ```CQC Zone``` and specify the settings you want for the module, because you are syncing from a trigger you **don't** need to specify ```shape```, ```angle``` and ```axis``` they will be ignored!
+Press F7 or select ```Modules``` from the side menu, now from the sub-menu select ```CQC Zone``` and specify the settings you want for the module, because you are syncing from a trigger you **don't** need to specify ```shape```, ```angle``` and ```axis``` they will be ignored!
 
 ![CQC Settings](http://www.ark-group.org/files/admiral/cqc/cqc_settings.png)
 
-Then press F5 or select ```synchronize``` from the editor menu and connect the zone to the module. 
+Then press F5 or select ```Synchronize``` from the editor menu and connect the zone to the module. 
 
 **Additional note:** You can synchronize multiple triggers to one module, each trigger will be a carbon copy of the others.
 
