@@ -1,15 +1,27 @@
 Admiral is an AI spawning suite that focuses on simplicity and performance.
 
+#Introduction
+
+Admiral is a tool used for dynamic AI creation, you place ```zones``` through the editor which is automatically populated with user-defined AI from a specified faction. They are automatically issued waypoints (depending on zone type) and will reinforce nearby AI units when under fire. 
+
+###Types of Zone
+* **Patrol Zones** - These are areas where AI will patrol throughout the zone, they will dynamically generate waypoints and stay within the boundaries specified by creator, providing they aren't in combat. Patrols will also share information within a predefined range regarding enemy movement and status meaning that AI will reinforce each other.
+
+* **CQC Zones** - These are areas where AI will garrison buildings, they will select buildings at random from within the specified zone. The units will guard the buildings and fire on any enemies that get within a certain range (provided they've been spotted). They are unlikely to leave their locations, sometimes however they will chase down an active threat.
+
+* **Camp Zones** - These are used for spawning waves of AI. You setup a spawn point and then manually create waypoints for them to follow. These are available in three flavors, ```ondemand``` which has a pre-specified group spawn which waits for all the units to be dead before respawning them. ```periodic``` which will continually spawn groups repeatedly until it's emptied it's specified pool. Finally ```random```, this tries to spawn a wave at every x seconds, where x is the camp delay. The chance of groups and the number of groups spawned are random
+
 #Install
 
 * Copy the `admiral/` folder to the mission's root directory.
 * Insert `#include "admiral\admiral.h"` line into the `description.ext` file.
 
 
-#Zones
+#Implementation Methods
 
-A zone is an object that spawns groups of infantry, technicals and armour. There are different types of zones, each trying to solve different problems.
+There are now two ways you utilize Admiral in your missions. You can place down Modules directly in the editor and fill out the values required, this is the most simple way to create AI in your missions, more on that [here](https://github.com/kami-/admiral/wiki/ArmA-3-Zones-(Modular)).
 
+You can also access the admiral API directly using triggers to create zones, this requires some more advanced understanding of the editor and admiral, more information on that [here](https://github.com/kami-/admiral/wiki/ArmA-3-Zones-(Triggers)).
 
 ##Configuration
 
