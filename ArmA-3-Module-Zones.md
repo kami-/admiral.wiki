@@ -71,7 +71,7 @@ Once you've set the modules to your liking you can start your mission and view t
 ![Debug View](http://www.ark-group.org/files/admiral/patrol/debug1.png)
 
 ## Synced modules
-If you want to specify the zone area you can ```Synchronize``` the module to a trigger. To do this place a trigger and make sure the condition is set to ```true```. Specify any other values you want here such as ```shape```, ```angle``` and ```axis```.
+If you want to specify the zone area you can ```Synchronize``` the module to a trigger. To do this place a trigger and **make sure the condition is set to ```true```**. Specify any other values you want here such as ```shape```, ```angle``` and ```axis```.
 
 ![Trigger Settings](http://www.ark-group.org/files/admiral/patrol/trigger_settings.png)
 
@@ -163,7 +163,7 @@ Once you've set the modules to your liking you can start your mission and view t
 ![Debug View](http://www.ark-group.org/files/admiral/cqc/debug1.png)
 
 ## Synced modules
-If you want to specify the zone area you can ```Synchronize``` the module to a trigger. To do this place a trigger and make sure the condition is set to ```true```. Specify any other values you want here such as ```shape```, ```angle``` and ```axis```.
+If you want to specify the zone area you can ```Synchronize``` the module to a trigger. To do this place a trigger and **make sure the condition is set to ```true```**. Specify any other values you want here such as ```shape```, ```angle``` and ```axis```.
 
 ![Trigger Settings](http://www.ark-group.org/files/admiral/patrol/trigger_settings.png)
 
