@@ -1,4 +1,4 @@
-Admiral is an AI spawning suite that focuses on simplicity and performance.
+Admiral 0.8 still allows for triggers to be used in lieu of modules if you so require.
 
 #Install
 
