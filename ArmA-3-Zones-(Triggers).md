@@ -116,7 +116,7 @@ Currently there are 3 types of zones, CQC for urban environments, Camps for rein
 
 ##CQC
 
-Used for urban combat. AI will spawn inside buildings and react to player presence. By default CQC AI is forced to look and fire at the closest enemy, if their line of sight is not blocked. This functionality significantly increases the reaction time of the AI, but can be turned off. The spawned infantry should stay at their spawn position, but they may move around. Spawned units are configured in the [unit template file](https://github.com/kami-/admiral/wiki/Unit-Templates), while their skills are set in the [zone template file](https://github.com/kami-/admiral/wiki/Zone-Templates). Only infantry can be spawned with the CQC zones.
+Used for urban combat. AI will spawn inside buildings and react to player presence. By default CQC AI is forced to look and fire at the closest enemy, if their line of sight is not blocked. This functionality significantly increases the reaction time of the AI, but can be turned off. The spawned infantry should stay at their spawn position, but they may move around. Spawned units are configured in the [unit template file](https://github.com/kami-/admiral/wiki/Unit-Templates), while their skills are set in the [zone template file](https://github.com/kami-/admiral/blob/master/admiral/zone_templates.h). Only infantry can be spawned with the CQC zones.
 
 CQC uses building positions, to place units inside buildings. These are defined as part of the building model. If the creator of the model didn't define any positions, CQC can't spawn any units inside that building. Buildings can be blacklisted in the [settings file](https://github.com/kami-/admiral/wiki/Settings) by adding the class name to the `adm_cqc_buildingBlacklist` array.
 
