@@ -2,7 +2,7 @@ Admiral is an AI spawning suite that focuses on simplicity and performance.
 
 #Introduction
 
-Admiral is a tool used for dynamic AI creation, you place ```zones``` through the editor which is automatically populated with user-defined AI from a specified faction. They are automatically issued waypoints (depending on zone type) and will reinforce nearby AI units when under fire. 
+Admiral is a tool used for dynamic AI creation, you place ```zones``` through the editor which are automatically populated with user-defined AI from a specified faction. They are automatically issued waypoints (depending on zone type) and will reinforce nearby AI units when under fire. 
 
 ###Types of Zone
 * **Patrol Zones** - These are areas where AI will patrol throughout the zone, they will dynamically generate waypoints and stay within the boundaries specified by creator, providing they aren't in combat. Patrols will also share information within a predefined range regarding enemy movement and status meaning that AI will reinforce each other.
