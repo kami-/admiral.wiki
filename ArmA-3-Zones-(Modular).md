@@ -196,7 +196,7 @@ From the list find ```Admiral```
 
 Now from the sub-menu select ```Ondemand Camp Zone``` and you'll be greeted by the settings for your zone.
 
-![CQC Settings](http://www.ark-group.org/files/admiral/ondemand/module.png)
+![Ondemand Settings](http://www.ark-group.org/files/admiral/ondemand/module.png)
 
 ###Zone Configurations
 
@@ -275,7 +275,7 @@ Now you can start the game and view the debug to check the zone has spawned corr
 
 ![Ondemand Debug](http://www.ark-group.org/files/admiral/ondemand/debug1.png)
 
-## Changing the end trigger size
+### Changing the end trigger size
 By default all camps will end in an automatically generated zone meaning if they don't have contact they'll patrol a default area as can be seen above in image (red circle on map). You can adjust this area by placing a specific shaped/sized trigger over the final waypoint/s of the camp.
 
 To do this press ```F3``` or select ```Triggers``` from the main menu and place a trigger the ```size``` and ```shape``` you want the end patrol area to cover, you should now have something resembling the below.
@@ -286,7 +286,7 @@ Now you can start the game and view the debug to check the zone has spawned corr
 
 ![Ondemand Debug 2](http://www.ark-group.org/files/admiral/ondemand/debug2.png)
 
-## Multiple zone paths
+### Multiple zone paths
 You can specify multiple paths for camps to use to vary their ingress. To do this place another ```Base``` and create more ```waypoints``` and you should now have something resembling the below.
 
 ![Ondemand Overview 3](http://www.ark-group.org/files/admiral/ondemand/overview3.png)
@@ -294,6 +294,140 @@ You can specify multiple paths for camps to use to vary their ingress. To do thi
 Now you can start the game and view the debug to check the zone has spawned correctly.
 
 ![Ondemand Debug 3](http://www.ark-group.org/files/admiral/ondemand/debug3.png)
+
+### Restricting paths
+
+TBD - Kami halp!
+
+## Random Camps
+
+Once you've completed the install open the editor and press F7 or select ```Modules``` from the list on the right:
+
+![Editor view](http://www.ark-group.org/files/admiral/random/modules.png)
+
+
+From the list find ```Admiral```
+
+![Editor view](http://www.ark-group.org/files/admiral/random/modules2.png)
+
+Now from the sub-menu select ```Random Camp Zone``` and you'll be greeted by the settings for your zone.
+
+![Ondemand Settings](http://www.ark-group.org/files/admiral/random/module.png)
+
+###Zone Configurations
+
+#####Name
+* *Reqired:* No
+* *Types:* All
+* *Value:* Valid global variable name
+* *Description:* Similar to a trigger's name, the zone will be available as a global variable with the given name. For example given the `["name", "ondemand1"]` entry, you will be able to reference the zone with `ondemand1` global variable.
+
+#####Axis A + B
+* *Reqired:* Yes
+* *Types:* All
+* *Value:* Numerical
+* *Description:* The axis of the zone you want the module to create, example shows 100m by 100m zone. **Camps require an area sufficient to spawn units, make sure whatever you're spawning fits**
+
+#####Angle
+* *Reqired:* Yes
+* *Types:* All
+* *Value:* Numerical (0-359)
+* *Description:* The angle of the zone, 0 being dead north, 180 being dead south.
+
+#####Shape
+* *Reqired:* Yes
+* *Types:* All
+* *Value:* Binary (Rectangle/Ellipse)
+* *Description:* Shape of the zone that will be created
+
+#####Infantry Pool
+* *Reqired:* Yes
+* *Types:* All
+* *Value:* Numerical
+* *Description:* The number of units spawned in the module area. **-1 is infinite**
+
+#####Technical Pool
+* *Reqired:* Yes
+* *Types:* All
+* *Value:* Numerical
+* *Description:* The number of technicals spawned in the module area. **-1 is infinite**
+
+#####Armour Pool
+* *Reqired:* Yes
+* *Types:* All
+* *Value:* Numerical
+* *Description:* The number of armour spawned in the module area. **-1 is infinite**
+
+#####Infantry Spawn Chance
+* *Reqired:* Yes
+* *Types:* All
+* *Value:* Numerical
+* *Description:* Chance of infantry spawning (out of 100) each time a way is spawned.
+
+#####Technical Spawn Chance
+* *Reqired:* Yes
+* *Types:* All
+* *Value:* Numerical
+* *Description:* Chance of technical spawning (out of 100) each time a way is spawned.
+
+#####Armour Spawn Chance
+* *Reqired:* Yes
+* *Types:* All
+* *Value:* Numerical
+* *Description:* Chance of armour spawning (out of 100) each time a way is spawned.
+
+#####Camp Delay
+* *Reqired:* Yes
+* *Types:* All
+* *Value:* Numerical
+* *Description:* How often the camp checks to see if it needs to spawn again. **Don't use very low values it'll complete an unnecessary amount of checks and might impact performance**
+
+#####Unit Template
+* *Reqired:* No
+* *Types:* All
+* *Value:* One of the available [unit templates](https://github.com/kami-/admiral/wiki/Unit-Templates);
+* *Default:* Based on zone type either `adm_camp_defaultUnitTemplate`, `adm_patrol_defaultUnitTemplate`or `adm_cqc_defaultUnitTemplate `
+* *Description:* Sets the [unit template](https://github.com/kami-/admiral/wiki/Unit-Templates) used by the zone.
+
+#####Zone Template
+* *Reqired:* No
+* *Types:* All
+* *Value:* One of the available [zone templates](https://github.com/kami-/admiral/wiki/Zone-Templates);
+* *Default:* Based on zone type either `adm_camp_defaultZoneTemplate`, `adm_patrol_defaultZoneTemplate`or `adm_cqc_defaultzoneTemplate `
+* *Description:* Sets the [zone template](https://github.com/kami-/admiral/wiki/Zone-Templates) used by the zone.
+
+Once you've set the modules to your liking you need to provide a base spawning location for your units to leave from. To do this press ```F1``` or select ```Units``` from the menu bar. For side select ```Game Logic```, for class ```Locations``` and for unit ```Base```. **This needs to be placed within the zone Axis A + B zones of your module!**
+
+
+![Unit View](http://www.ark-group.org/files/admiral/random/game_logic.png)
+
+Once you've placed that you need to create a path of waypoints for the AI to follow, to do this, click on your game logic, press ```F4``` or select ```Waypoints``` from the menu and double click, you can use ```and``` or ```or``` it has no impact. Daisy chain the waypoints to define the path you want the units to take. **Don't try and micromanage the paths, normally anymore than one or two waypoints is overkill**. You should now have something resembling the below.
+
+![Random Overview](http://www.ark-group.org/files/admiral/random/overview1.png)
+
+Now you can start the game and view the debug to check the zone has spawned correctly.
+
+![Random Debug](http://www.ark-group.org/files/admiral/random/debug1.png)
+
+## Changing the end trigger size
+By default all camps will end in an automatically generated zone meaning if they don't have contact they'll patrol a default area as can be seen above in image (red circle on map). You can adjust this area by placing a specific shaped/sized trigger over the final waypoint/s of the camp.
+
+To do this press ```F3``` or select ```Triggers``` from the main menu and place a trigger the ```size``` and ```shape``` you want the end patrol area to cover, you should now have something resembling the below.
+
+![Random Overview 2](http://www.ark-group.org/files/admiral/random/overview2.png)
+
+Now you can start the game and view the debug to check the zone has spawned correctly.
+
+![Random Debug 2](http://www.ark-group.org/files/admiral/random/debug2.png)
+
+## Multiple zone paths
+You can specify multiple paths for camps to use to vary their ingress. To do this place another ```Base``` and create more ```waypoints``` and you should now have something resembling the below.
+
+![Random Overview 3](http://www.ark-group.org/files/admiral/random/overview3.png)
+
+Now you can start the game and view the debug to check the zone has spawned correctly.
+
+![Random Debug 3](http://www.ark-group.org/files/admiral/random/debug3.png)
 
 ## Restricting paths
 
