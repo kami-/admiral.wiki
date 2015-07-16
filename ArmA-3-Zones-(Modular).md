@@ -344,19 +344,19 @@ Now from the sub-menu select ```Random Camp Zone``` and you'll be greeted by the
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
-* *Description:* The number of units spawned in the module area. **infinite will not work**
+* *Description:* The number of units spawned in the module area. **Infinite will not work**.
 
 #####Technical Pool
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
-* *Description:* The number of technicals spawned in the module area. **infinite will not work**
+* *Description:* The number of technicals spawned in the module area. **Infinite will not work**.
 
 #####Armour Pool
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
-* *Description:* The number of armour spawned in the module area. **infinite will not work**
+* *Description:* The number of armour spawned in the module area. **Infinite will not work**.
 
 #####Infantry Spawn Chance
 * *Reqired:* Yes
