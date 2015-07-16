@@ -454,7 +454,7 @@ Now from the sub-menu select ```Periodic Camp Zone``` and you'll be greeted by t
 * *Reqired:* No
 * *Types:* All
 * *Value:* Valid global variable name
-* *Description:* Similar to a trigger's name, the zone will be available as a global variable with the given name. For example given the `["name", "random1"]` entry, you will be able to reference the zone with `random1` global variable.
+* *Description:* Similar to a trigger's name, the zone will be available as a global variable with the given name. For example given the `["name", "periodic1"]` entry, you will be able to reference the zone with `periodic1` global variable.
 
 #####Axis A + B
 * *Reqired:* Yes
@@ -555,7 +555,7 @@ Now you can start the game and view the debug to check the zone has spawned corr
 ![Random Debug 2](http://www.ark-group.org/files/admiral/periodic/debug2.png)
 
 ## Multiple zone paths
-You can specify multiple paths for camps to use to vary their ingress. To do this place another ```Base``` and create more ```waypoints``` and you should now have something resembling the below.
+You can specify multiple paths for camps to use to vary their ingress. To do this place another ```Base``` and create more ```Waypoints``` and you should now have something resembling the below.
 
 ![Random Overview 3](http://www.ark-group.org/files/admiral/periodic/overview3.png)
 
