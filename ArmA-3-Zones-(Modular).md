@@ -224,23 +224,11 @@ Now from the sub-menu select ```Ondemand Camp Zone``` and you'll be greeted by t
 * *Value:* Binary (Rectangle/Ellipse)
 * *Description:* Shape of the zone that will be created
 
-#####Infantry Pool
+#####Infantry/Technical/Armour Pool
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
-* *Description:* The number of units spawned in the module area. **-1 is infinite**
-
-#####Technical Pool
-* *Reqired:* Yes
-* *Types:* All
-* *Value:* Numerical
-* *Description:* The number of technicals spawned in the module area. **-1 is infinite**
-
-#####Armour Pool
-* *Reqired:* Yes
-* *Types:* All
-* *Value:* Numerical
-* *Description:* The number of armour spawned in the module area. **-1 is infinite**
+* *Description:* The number of groups from each individual pool in the module area. **-1 is infinite**
 
 #####Camp Delay
 * *Reqired:* Yes
@@ -340,41 +328,17 @@ Now from the sub-menu select ```Random Camp Zone``` and you'll be greeted by the
 * *Value:* Binary (Rectangle/Ellipse)
 * *Description:* Shape of the zone that will be created
 
-#####Infantry Pool
+#####Infantry/Technical/Armour Pool
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
-* *Description:* The number of units spawned in the module area. **Infinite will not work**.
+* *Description:* The number of groups from each individual pool in the module area. **Infinite will not work for this type of camp**
 
-#####Technical Pool
+#####Infantry/Technical/Armour Spawn Chance
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
-* *Description:* The number of technicals spawned in the module area. **Infinite will not work**.
-
-#####Armour Pool
-* *Reqired:* Yes
-* *Types:* All
-* *Value:* Numerical
-* *Description:* The number of armour spawned in the module area. **Infinite will not work**.
-
-#####Infantry Spawn Chance
-* *Reqired:* Yes
-* *Types:* All
-* *Value:* Numerical
-* *Description:* Chance of infantry spawning (out of 100) each time a way is spawned.
-
-#####Technical Spawn Chance
-* *Reqired:* Yes
-* *Types:* All
-* *Value:* Numerical
-* *Description:* Chance of technical spawning (out of 100) each time a way is spawned.
-
-#####Armour Spawn Chance
-* *Reqired:* Yes
-* *Types:* All
-* *Value:* Numerical
-* *Description:* Chance of armour spawning (out of 100) each time a way is spawned.
+* *Description:* Chance of groups spawning (out of 100) each time a wave is spawned.
 
 #####Camp Delay
 * *Reqired:* Yes
@@ -474,23 +438,11 @@ Now from the sub-menu select ```Periodic Camp Zone``` and you'll be greeted by t
 * *Value:* Binary (Rectangle/Ellipse)
 * *Description:* Shape of the zone that will be created
 
-#####Infantry Pool
+#####Infantry/Technical/Armour Pool
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
-* *Description:* The number of units spawned in the module area. **-1 for infinite**
-
-#####Technical Pool
-* *Reqired:* Yes
-* *Types:* All
-* *Value:* Numerical
-* *Description:* The number of technicals spawned in the module area. **-1 for infinite**
-
-#####Armour Pool
-* *Reqired:* Yes
-* *Types:* All
-* *Value:* Numerical
-* *Description:* The number of armour spawned in the module area. **-1 for infinite**
+* *Description:* The number of groups from each individual pool in the module area. **-1 is infinite**
 
 #####Infantry Group Delay
 * *Reqired:* Yes
