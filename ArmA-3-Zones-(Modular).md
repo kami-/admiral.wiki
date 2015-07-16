@@ -97,6 +97,7 @@ Once you've completed the install open the editor and press F7 or select ```Modu
 
 ![Editor view](http://www.ark-group.org/files/admiral/cqc/modules.png)
 
+_This may look different depending on your editor setup._
 
 From the list find ```Admiral```
 
@@ -190,6 +191,7 @@ Once you've completed the install open the editor and press F7 or select ```Modu
 
 ![Editor view](http://www.ark-group.org/files/admiral/ondemand/modules.png)
 
+_This may look different depending on your editor setup._
 
 From the list find ```Admiral```
 
@@ -294,6 +296,7 @@ Once you've completed the install open the editor and press F7 or select ```Modu
 
 ![Editor view](http://www.ark-group.org/files/admiral/random/modules.png)
 
+_This may look different depending on your editor setup._
 
 From the list find ```Admiral```
 
@@ -404,6 +407,7 @@ Once you've completed the install open the editor and press F7 or select ```Modu
 
 ![Editor view](http://www.ark-group.org/files/admiral/periodic/modules.png)
 
+_This may look different depending on your editor setup._
 
 From the list find ```Admiral```
 
