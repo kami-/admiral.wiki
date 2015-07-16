@@ -332,7 +332,7 @@ Now from the sub-menu select ```Random Camp Zone``` and you'll be greeted by the
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
-* *Description:* The number of groups from each individual pool in the module area. **Infinite will not work for this type of camp**
+* *Description:* The number of groups from each individual pool in the module area.
 
 #####Infantry/Technical/Armour Spawn Chance
 * *Reqired:* Yes
