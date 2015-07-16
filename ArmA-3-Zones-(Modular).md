@@ -320,7 +320,7 @@ Now from the sub-menu select ```Random Camp Zone``` and you'll be greeted by the
 * *Reqired:* No
 * *Types:* All
 * *Value:* Valid global variable name
-* *Description:* Similar to a trigger's name, the zone will be available as a global variable with the given name. For example given the `["name", "ondemand1"]` entry, you will be able to reference the zone with `ondemand1` global variable.
+* *Description:* Similar to a trigger's name, the zone will be available as a global variable with the given name. For example given the `["name", "random1"]` entry, you will be able to reference the zone with `random1` global variable.
 
 #####Axis A + B
 * *Reqired:* Yes
@@ -344,19 +344,19 @@ Now from the sub-menu select ```Random Camp Zone``` and you'll be greeted by the
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
-* *Description:* The number of units spawned in the module area. **-1 is infinite**
+* *Description:* The number of units spawned in the module area. **infinite will not work**
 
 #####Technical Pool
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
-* *Description:* The number of technicals spawned in the module area. **-1 is infinite**
+* *Description:* The number of technicals spawned in the module area. **infinite will not work**
 
 #####Armour Pool
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
-* *Description:* The number of armour spawned in the module area. **-1 is infinite**
+* *Description:* The number of armour spawned in the module area. **infinite will not work**
 
 #####Infantry Spawn Chance
 * *Reqired:* Yes
