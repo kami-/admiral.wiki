@@ -9,7 +9,7 @@ Admiral 0.8 introduced modules in lieu of triggers for creating zones, this will
 Once you've completed the install open the editor and press F7 or select ```Modules``` from the list on the right:
 
 ![Editor view](http://www.ark-group.org/files/admiral/patrol/modules.png)
-
+This may look different depending on your editor setup.
 
 From the list find ```Admiral```
 
