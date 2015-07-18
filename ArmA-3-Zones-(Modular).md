@@ -2,19 +2,19 @@ Admiral 0.8 introduced modules in lieu of triggers for creating zones, this will
 
 #Table of Contents
 * [Install](#Install) 
-* [Patrol Zones](#Patrol Zones) 
-* [CQC Zones](#CQC Zones) 
-* [Camp Zones](#Camp Zones) 
-    * [Ondemand Zones](##Ondemand Zones) 
-    * [Random Zones](##Random Zones) 
-    * [Periodic Zones](##Periodic Zones) 
-* [Advanced Techniques](#Advanced Techniques) 
+* [Patrol Zones](#Patrol-Zones) 
+* [CQC Zones](#CQC-Zones) 
+* [Camp Zones](#Camp-Zones) 
+    * [Ondemand Camps](##Ondemand-Camps) 
+    * [Random Camps](##Random-Camps) 
+    * [Periodic Camps](##Periodic-Camps) 
+* [Advanced Techniques](#Advanced-Techniques) 
 
-#Install
+#<a name="Install">Install</a>
 * Copy the `admiral/` folder to the mission's root directory.
 * Insert `#include "admiral\admiral.h"` line into the `description.ext` file.
 
-#Patrol Zones
+#<a name="Patrol-Zones">Patrol Zones</a>
 ## Standalone modules
 Once you've completed the install open the editor and press F7 or select ```Modules``` from the list on the right:
 
@@ -101,7 +101,7 @@ Once you've set the modules to your liking you can start your mission and view t
 
 ![Debug View](http://www.ark-group.org/files/admiral/patrol/debug2.png)
 
-#CQC Zones
+#<a name="CQC-Zones">CQC Zones</a>
 ## Standalone modules
 Once you've completed the install open the editor and press F7 or select ```Modules``` from the list on the right:
 
@@ -194,8 +194,8 @@ Once you've set the modules to your liking you can start your mission and view t
 
 ![Debug View](http://www.ark-group.org/files/admiral/cqc/debug2.png)
 
-#Camp Zones
-## Ondemand Camps
+#<a name="Camp-Zones">Camp Zones</a>
+##<a name="Ondemand-Camps">Ondemand Camps</a>
 
 Once you've completed the install open the editor and press F7 or select ```Modules``` from the list on the right:
 
@@ -300,7 +300,7 @@ Now you can start the game and view the debug to check the zone has spawned corr
 
 TBD - Kami halp!
 
-## Random Camps
+##<a name="Random-Camps">Random Camps</a>
 
 Once you've completed the install open the editor and press F7 or select ```Modules``` from the list on the right:
 
@@ -411,7 +411,7 @@ Now you can start the game and view the debug to check the zone has spawned corr
 
 TBD - Kami halp!
 
-## Periodic Camps
+##<a name="Periodic-Camps">Periodic Camps</a>
 
 Once you've completed the install open the editor and press F7 or select ```Modules``` from the list on the right:
 
@@ -534,7 +534,7 @@ Now you can start the game and view the debug to check the zone has spawned corr
 
 TBD - Kami halp!
 
-#Advanced Techniques
+#<a name="Advanced-Techniques">Advanced Techniques</a>
 These are some slightly more advanced methods you can utilise to change the way admiral spawns or to further control the environment, this assumes you're comfortable with creating zones via modules already and won't cover the basics.
 
 ## Remote Triggers
