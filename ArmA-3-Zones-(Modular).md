@@ -5,9 +5,9 @@ Admiral 0.8 introduced modules in lieu of triggers for creating zones, this will
 * [Patrol Zones](#Patrol-Zones) 
 * [CQC Zones](#CQC-Zones) 
 * [Camp Zones](#Camp-Zones) 
-    * [Ondemand Camps](##Ondemand-Camps) 
-    * [Random Camps](##Random-Camps) 
-    * [Periodic Camps](##Periodic-Camps) 
+    * [Ondemand Camps](#Ondemand-Camps) 
+    * [Random Camps](#Random-Camps) 
+    * [Periodic Camps](#Periodic-Camps) 
 * [Advanced Techniques](#Advanced-Techniques) 
 
 #<a name="Install">Install</a>
