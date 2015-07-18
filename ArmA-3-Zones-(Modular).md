@@ -523,3 +523,31 @@ Now you can start the game and view the debug to check the zone has spawned corr
 ## Restricting paths
 
 TBD - Kami halp!
+
+#Advanced Techniques
+These are some slightly more advanced methods you can utilise to change the way admiral spawns or to further control the environment, this assumes you're comfortable with creating zones via modules already and won't cover the basics.
+
+## Remote Triggers
+Place your module of choice, the example shows a patrol module but this will work with any module. Configure it as you see fit, example below.
+
+![Module view](http://www.ark-group.org/files/admiral/triggers/module.png)
+
+Now ```synchronize``` the module to a ```trigger``` and rather that using the condition ```true```, we'll use the following ```triggerActivated town_clear```. You can name your ```trigger``` whatever suits your mission design.
+
+![Patrol trigger](http://www.ark-group.org/files/admiral/triggers/patrol_trigger.png)
+
+Now create another ```trigger``` that is going to be used to fire your patrol zone, make sure the name matches the value set in the previous trigger's ```condition``` field. You should also set the trigger's ```activation```, in this case we've selected ```Seized by BLUFOR```.
+
+![Patrol trigger](http://www.ark-group.org/files/admiral/triggers/remote_trigger.png)
+
+You should now have the following overview in the editor
+
+![Editor trigger](http://www.ark-group.org/files/admiral/triggers/overview.png)
+
+Start the mission and review the debug information, you'll see the patrol zone hasn't activated yet.
+
+![Debug view](http://www.ark-group.org/files/admiral/triggers/debug1.png)
+
+Move in to the trigger area or meet the conditions you specified for trigger ```activation``` and check the debug information again, your zone should have now spawned.
+
+![Debug view 2](http://www.ark-group.org/files/admiral/triggers/debug2.png)
