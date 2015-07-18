@@ -1,5 +1,15 @@
 Admiral 0.8 introduced modules in lieu of triggers for creating zones, this will walk you through the basics of setting them up.
 
+#Table of Contents
+* [Install](#Install) 
+* [Patrol Zones](#Patrol Zones) 
+* [CQC Zones](#CQC Zones) 
+* [Camp Zones](#Camp Zones) 
+    * [Ondemand Zones](##Ondemand Zones) 
+    * [Random Zones](##Random Zones) 
+    * [Periodic Zones](##Periodic Zones) 
+* [Advanced Techniques](#Advanced Techniques) 
+
 #Install
 * Copy the `admiral/` folder to the mission's root directory.
 * Insert `#include "admiral\admiral.h"` line into the `description.ext` file.
