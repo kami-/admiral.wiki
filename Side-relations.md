@@ -19,7 +19,7 @@ For example if you want to make INDFOR hostile towards BLUFOR you would do this:
     };
 ```
 
-Defaults available here [admiral.h](https://github.com/kami-/admiral/blob/master/admiral/admiral.h)
+Defaults available here [admiral.h](https://github.com/kami-/admiral/blob/master/admiral/admiral.h#L9-L16)
 
 Do we need the below still Kami? 
 ---
