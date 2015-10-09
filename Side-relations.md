@@ -10,14 +10,19 @@ Side relations determine if the different ArmA sides are friendly or hostile to 
 * CIVILIAN is friendly towards BLUFOR, OPFOR and INDFOR
 
 ### Changing default relations
-To change the default side relations you must edit function `adm_settings_fnc_setSideRelations` in `settings.sqf`.
+To change the default side relations you must include `sideRelations[]` in the `admiral.h` file inside your mission.
 For example if you want to make INDFOR hostile towards BLUFOR you would do this:
 ```
-adm_settings_fnc_setSideRelations = {
-    [SIDE_WEST, SIDE_IND] call adm_api_setEnemy;
-    [SIDE_IND, SIDE_WEST] call adm_api_setEnemy;
-};
+    sideRelations[] = {
+        {"west", "resistance", "enemy"},
+        {"resistance", "west", "enemy"}
+    };
 ```
+
+Defaults available here [admiral.h](https://github.com/kami-/admiral/blob/master/admiral/admiral.h)
+
+Do we need the below still Kami? 
+---
 
 `[SIDE_WEST, SIDE_IND] call adm_api_setEnemy;` makes BLUFOR hostile towards INDFOR
 and
