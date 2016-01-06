@@ -1,4 +1,4 @@
-Admiral let's you to register scripts to different events in the mission. The script will be called when the event happens with specific arguments related to the event.
+Admirallet's you to register scripts to different events in the mission. The script will be called when the event happens with specific arguments related to the event.
 
 To register a script to an event, simply add a config with the event's name and set it's value to the script file's path. Example: 
 
@@ -70,3 +70,78 @@ Called when a zone spawns a vehicle.
 * **Locality:** machine running Admiral
 
 Called when a zone spawns a crew for a vehicle.
+
+
+####`cqc_spawned_groups`
+* **Arguments:** `[_groups, _zone]`
+    * `_groups` - The array of groups that were spawned
+    * `_zone` - The zone object that spawned the group
+* **Locality:** machine running Admiral
+
+Called when a CQC zone spawns groups.
+
+
+####`cqc_spawned_group`
+* **Arguments:** `[_group, _building, _zone]`
+    * `_group` - The group that was spawned
+    * `_building` - The bulding that the group spawned in
+    * `_zone` - The zone object that spawned the group
+* **Locality:** machine running Admiral
+
+Called when a CQC zone spawns a group.
+
+
+####`zone_spawned_unit`
+* **Arguments:** `[_unit, _building, _position, _unitType, _zone]`
+    * `_unit` - The unit that was spawned
+    * `_building` - The bulding that the unit spawned in
+    * `_position` - The building position that the unit was spawned at
+    * `_unitType` - The type of the unit that spawned
+    * `_zone` - The zone object that spawned the unit
+* **Locality:** machine running Admiral
+
+Called when a CQC zone spawns a unit.
+
+
+####`patrol_spawned_groups`
+* **Arguments:** `[_infantryGroups, _technicalGroups, _armourGroups, _zone]`
+    * `_infantryGroups` - The array of infantry groups that were spawned
+    * `_technicalGroups` - The array of technical groups that were spawned
+    * `_armourGroups` - The array of armour groups that were spawned
+    * `_zone` - The zone object that spawned the group
+* **Locality:** machine running Admiral
+
+Called when a Patrol zone spawns groups.
+
+
+####`patrol_spawned_group`
+* **Arguments:** `[_group, _groupType, _zone]`
+    * `_group` - The group that was spawned
+    * `_groupType` - The type of the group that spawned
+    * `_zone` - The zone object that spawned the group
+* **Locality:** machine running Admiral
+
+Called when a Patrol zone spawns a group.
+
+
+####`patrol_spawned_unit`
+* **Arguments:** `[_unit, _building, _position, _unitType, _zone]`
+    * `_unit` - The unit that was spawned
+    * `_building` - The bulding that the unit spawned in
+    * `_position` - The building position that the unit was spawned at
+    * `_unitType` - The type of the unit that spawned
+    * `_zone` - The zone object that spawned the unit
+* **Locality:** machine running Admiral
+
+Called when a CQC zone spawns a unit.
+
+
+####`camp_spawned_groups`
+* **Arguments:** `[_infantryGroups, _technicalGroups, _armourGroups, _zone]`
+    * `_infantryGroups` - The array of infantry groups that were spawned
+    * `_technicalGroups` - The array of technical groups that were spawned
+    * `_armourGroups` - The array of armour groups that were spawned
+    * `_zone` - The zone object that spawned the group
+* **Locality:** machine running Admiral
+
+Called when a Camp zone spawns groups.
