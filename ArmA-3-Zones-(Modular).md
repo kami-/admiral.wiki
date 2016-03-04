@@ -263,12 +263,13 @@ Now from the sub-menu select ```Ondemand Camp Zone``` and you'll be greeted by t
 * *Default:* Based on zone type either `adm_camp_defaultZoneTemplate`, `adm_patrol_defaultZoneTemplate`or `adm_cqc_defaultzoneTemplate `
 * *Description:* Sets the [zone template](https://github.com/kami-/admiral/wiki/Zone-Templates) used by the zone.
 
-Once you've set the modules to your liking you need to provide a base spawning location for your units to leave from. To do this press ```F1``` or select ```Units``` from the menu bar. For side select ```Game Logic```, for class ```Locations``` and for unit ```Base```. **This needs to be placed within the zone Axis A + B zones of your module!**
+Once you've set the modules to your liking you need to provide a base spawning location for your units to leave from. This has changed recently due to the ```Game Logic``` class being removed from 3Den. Select the ```Civilian``` side and under ```Admiral```, ```Men (Virtual Reality)``` you'll find ```Camp Path Base```. **This needs to be placed within the zone Axis A + B zones of your module!**
 
 
 ![Unit View](http://www.ark-group.org/files/admiral/ondemand/game_logic.png)
 
-Once you've placed that you need to create a path of waypoints for the AI to follow, to do this, click on your game logic, press ```F4``` or select ```Waypoints``` from the menu and double click, you can use ```and``` or ```or``` it has no impact. Daisy chain the waypoints to define the path you want the units to take. **Don't try and micromanage the paths, normally anymore than one or two waypoints is overkill**. You should now have something resembling the below.
+Once you've placed that you need to create a path of waypoints for the AI to follow, to do this, click on ```Camp Path Base```, press ```F4``` or select ```Waypoints``` from the menu and double click, you can use any waypoint type it has no impact. Daisy chain the waypoints to define the path you want the units to take. **Don't try and micromanage the paths, normally anymore than one or two waypoints is overkill**. You should now have something resembling the below.
+
 
 ![Ondemand Overview](http://www.ark-group.org/files/admiral/ondemand/overview1.png)
 
@@ -374,12 +375,13 @@ Now from the sub-menu select ```Random Camp Zone``` and you'll be greeted by the
 * *Default:* Based on zone type either `adm_camp_defaultZoneTemplate`, `adm_patrol_defaultZoneTemplate`or `adm_cqc_defaultzoneTemplate `
 * *Description:* Sets the [zone template](https://github.com/kami-/admiral/wiki/Zone-Templates) used by the zone.
 
-Once you've set the modules to your liking you need to provide a base spawning location for your units to leave from. To do this press ```F1``` or select ```Units``` from the menu bar. For side select ```Game Logic```, for class ```Locations``` and for unit ```Base```. **This needs to be placed within the zone Axis A + B zones of your module!**
+Once you've set the modules to your liking you need to provide a base spawning location for your units to leave from. This has changed recently due to the ```Game Logic``` class being removed from 3Den. Select the ```Civilian``` side and under ```Admiral```, ```Men (Virtual Reality)``` you'll find ```Camp Path Base```. **This needs to be placed within the zone Axis A + B zones of your module!**
 
 
 ![Unit View](http://www.ark-group.org/files/admiral/random/game_logic.png)
 
-Once you've placed that you need to create a path of waypoints for the AI to follow, to do this, click on your game logic, press ```F4``` or select ```Waypoints``` from the menu and double click, you can use ```and``` or ```or``` it has no impact. Daisy chain the waypoints to define the path you want the units to take. **Don't try and micromanage the paths, normally anymore than one or two waypoints is overkill**. You should now have something resembling the below.
+Once you've placed that you need to create a path of waypoints for the AI to follow, to do this, click on ```Camp Path Base```, press ```F4``` or select ```Waypoints``` from the menu and double click, you can use any waypoint type it has no impact. Daisy chain the waypoints to define the path you want the units to take. **Don't try and micromanage the paths, normally anymore than one or two waypoints is overkill**. You should now have something resembling the below.
+
 
 ![Random Overview](http://www.ark-group.org/files/admiral/random/overview1.png)
 
@@ -497,12 +499,13 @@ Now from the sub-menu select ```Periodic Camp Zone``` and you'll be greeted by t
 * *Default:* Based on zone type either `adm_camp_defaultZoneTemplate`, `adm_patrol_defaultZoneTemplate`or `adm_cqc_defaultzoneTemplate `
 * *Description:* Sets the [zone template](https://github.com/kami-/admiral/wiki/Zone-Templates) used by the zone.
 
-Once you've set the modules to your liking you need to provide a base spawning location for your units to leave from. To do this press ```F1``` or select ```Units``` from the menu bar. For side select ```Game Logic```, for class ```Locations``` and for unit ```Base```. **This needs to be placed within the zone Axis A + B zones of your module!**
+Once you've set the modules to your liking you need to provide a base spawning location for your units to leave from. This has changed recently due to the ```Game Logic``` class being removed from 3Den. Select the ```Civilian``` side and under ```Admiral```, ```Men (Virtual Reality)``` you'll find ```Camp Path Base```. **This needs to be placed within the zone Axis A + B zones of your module!**
 
 
 ![Unit View](http://www.ark-group.org/files/admiral/periodic/game_logic.png)
 
-Once you've placed that you need to create a path of waypoints for the AI to follow, to do this, click on your game logic, press ```F4``` or select ```Waypoints``` from the menu and double click, you can use ```and``` or ```or``` it has no impact. Daisy chain the waypoints to define the path you want the units to take. **Don't try and micromanage the paths, normally anymore than one or two waypoints is overkill**. You should now have something resembling the below.
+Once you've placed that you need to create a path of waypoints for the AI to follow, to do this, click on ```Camp Path Base```, press ```F4``` or select ```Waypoints``` from the menu and double click, you can use any waypoint type it has no impact. Daisy chain the waypoints to define the path you want the units to take. **Don't try and micromanage the paths, normally anymore than one or two waypoints is overkill**. You should now have something resembling the below.
+
 
 ![Random Overview](http://www.ark-group.org/files/admiral/periodic/overview1.png)
 
