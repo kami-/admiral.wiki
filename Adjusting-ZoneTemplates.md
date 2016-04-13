@@ -2,7 +2,7 @@ For some missions you might want to adjust the default zone templates, these can
 
 ## admiral.h
 
-In the ```admiral\admiral.h``` file simple add the following code and modify it to the values required. Defaults can be found [here](https://github.com/kami-/hull3/blob/b951cfaea38be0c624eb7ead6035da8593c242ff/hull3/mission_params.h). In the following example we've changed ```waypointBehaviours``` to be ```SAFE``` for patrols rather than ```SAFE,AWARE```.
+In the ```admiral\admiral.h``` file simple add the following code and modify it to the values required. Defaults can be found [here](https://github.com/kami-/admiral/blob/66e09c4a2e33f16d701e7848aa7a60115b9ea7d6/admiral/zone_templates.h). In the following example we've changed ```waypointBehaviours``` to be ```"SAFE"``` for patrols rather than ```"AWARE", "SAFE"```.
 
 ```c++
 class ZoneTemplates {
