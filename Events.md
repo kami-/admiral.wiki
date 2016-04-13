@@ -1,4 +1,4 @@
-Admirallet's you to register scripts to different events in the mission. The script will be called when the event happens with specific arguments related to the event.
+Admiral let's you to register scripts to different events in the mission. The script will be called when the event happens with specific arguments related to the event.
 
 To register a script to an event, simply add a config with the event's name and set it's value to the script file's path. Example: 
 
