@@ -1,6 +1,6 @@
 Admiral 0.8 introduced modules in lieu of triggers for creating zones, this will walk you through the basics of setting them up.
 
-#Table of Contents
+# Table of Contents
 * [Install](#Install) 
 * [Patrol Zones](#Patrol-Zones) 
 * [CQC Zones](#CQC-Zones) 
@@ -10,11 +10,11 @@ Admiral 0.8 introduced modules in lieu of triggers for creating zones, this will
     * [Periodic Camps](#Periodic-Camps) 
 * [Advanced Techniques](#Advanced-Techniques) 
 
-#<a name="Install">Install</a>
+# <a name="Install">Install</a>
 * Copy the `admiral/` folder to the mission's root directory.
 * Insert `#include "admiral\admiral.h"` line into the `description.ext` file.
 
-#<a name="Patrol-Zones">Patrol Zones</a>
+# <a name="Patrol-Zones">Patrol Zones</a>
 ## Standalone modules
 Once you've completed the install open the editor and press F7 or select ```Modules``` from the list on the right:
 
@@ -30,46 +30,46 @@ Now from the sub-menu select ```Patrol Zone``` and you'll be greeted by the sett
 
 ![Patrol Settings](http://www.ark-group.org/files/admiral/patrol/patrol_settings.png)
 
-###Zone Configurations
+### Zone Configurations
 
-#####Name
+##### Name
 * *Reqired:* No
 * *Types:* All
 * *Value:* Valid global variable name
 * *Description:* Similar to a trigger's name, the zone will be available as a global variable with the given name. For example given the `["name", "patrol1"]` entry, you will be able to reference the zone with `patrol1` global variable.
 
-#####Axis A + B
+##### Axis A + B
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
 * *Description:* The axis of the zone you want the module to create, example shows 250m by 250m zone.
 
-#####Angle
+##### Angle
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical (0-359)
 * *Description:* The angle of the zone, 0 being dead north, 180 being dead south.
 
-#####Shape
+##### Shape
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Binary (Rectangle/Ellipse)
 * *Description:* Shape of the zone that will be created
 
-#####Infantry/Technical/Armour Pool
+##### Infantry/Technical/Armour Pool
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
 * *Description:* The number of groups from each individual pool in the module area.
 
-#####Unit Template
+##### Unit Template
 * *Reqired:* No
 * *Types:* All
 * *Value:* One of the available [unit templates](https://github.com/kami-/admiral/wiki/Unit-Templates);
 * *Default:* Based on zone type either `adm_camp_defaultUnitTemplate`, `adm_patrol_defaultUnitTemplate`or `adm_cqc_defaultUnitTemplate `
 * *Description:* Sets the [unit template](https://github.com/kami-/admiral/wiki/Unit-Templates) used by the zone.
 
-#####Zone Template
+##### Zone Template
 * *Reqired:* No
 * *Types:* All
 * *Value:* One of the available [zone templates](https://github.com/kami-/admiral/wiki/Zone-Templates);
@@ -101,7 +101,7 @@ Once you've set the modules to your liking you can start your mission and view t
 
 ![Debug View](http://www.ark-group.org/files/admiral/patrol/debug2.png)
 
-#<a name="CQC-Zones">CQC Zones</a>
+# <a name="CQC-Zones">CQC Zones</a>
 ## Standalone modules
 Once you've completed the install open the editor and press F7 or select ```Modules``` from the list on the right:
 
@@ -117,52 +117,52 @@ Now from the sub-menu select ```CQC Zone``` and you'll be greeted by the setting
 
 ![CQC Settings](http://www.ark-group.org/files/admiral/cqc/cqc_settings.png)
 
-###Zone Configurations
+### Zone Configurations
 
-#####Name
+##### Name
 * *Reqired:* No
 * *Types:* All
 * *Value:* Valid global variable name
 * *Description:* Similar to a trigger's name, the zone will be available as a global variable with the given name. For example given the `["name", "cqc1"]` entry, you will be able to reference the zone with `cqc1` global variable.
 
-#####Axis A + B
+##### Axis A + B
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
 * *Description:* The axis of the zone you want the module to create, example shows 100m by 100m zone. **The maximum zone size for CQC is 400m by 400m.**
 
-#####Angle
+##### Angle
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical (0-359)
 * *Description:* The angle of the zone, 0 being dead north, 180 being dead south.
 
-#####Shape
+##### Shape
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Binary (Rectangle/Ellipse)
 * *Description:* Shape of the zone that will be created
 
-#####Pool
+##### Pool
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
 * *Description:* The number of units spawned in the module area
 
-#####Minumum Height
+##### Minumum Height
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
 * *Description:* The minimum height that the units can spawn in, useful for ensuring they're only on balconies/rooftops etc.
 
-#####Unit Template
+##### Unit Template
 * *Reqired:* No
 * *Types:* All
 * *Value:* One of the available [unit templates](https://github.com/kami-/admiral/wiki/Unit-Templates);
 * *Default:* Based on zone type either `adm_camp_defaultUnitTemplate`, `adm_patrol_defaultUnitTemplate`or `adm_cqc_defaultUnitTemplate `
 * *Description:* Sets the [unit template](https://github.com/kami-/admiral/wiki/Unit-Templates) used by the zone.
 
-#####Zone Template
+##### Zone Template
 * *Reqired:* No
 * *Types:* All
 * *Value:* One of the available [zone templates](https://github.com/kami-/admiral/wiki/Zone-Templates);
@@ -194,8 +194,8 @@ Once you've set the modules to your liking you can start your mission and view t
 
 ![Debug View](http://www.ark-group.org/files/admiral/cqc/debug2.png)
 
-#<a name="Camp-Zones">Camp Zones</a>
-##<a name="Ondemand-Camps">Ondemand Camps</a>
+# <a name="Camp-Zones">Camp Zones</a>
+## <a name="Ondemand-Camps">Ondemand Camps</a>
 
 Once you've completed the install open the editor and press F7 or select ```Modules``` from the list on the right:
 
@@ -211,52 +211,52 @@ Now from the sub-menu select ```Ondemand Camp Zone``` and you'll be greeted by t
 
 ![Ondemand Settings](http://www.ark-group.org/files/admiral/ondemand/module.png)
 
-###Zone Configurations
+### Zone Configurations
 
-#####Name
+##### Name
 * *Reqired:* No
 * *Types:* All
 * *Value:* Valid global variable name
 * *Description:* Similar to a trigger's name, the zone will be available as a global variable with the given name. For example given the `["name", "ondemand1"]` entry, you will be able to reference the zone with `ondemand1` global variable.
 
-#####Axis A + B
+##### Axis A + B
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
 * *Description:* The axis of the zone you want the module to create, example shows 100m by 100m zone. **Camps require an area sufficient to spawn units, make sure whatever you're spawning fits**
 
-#####Angle
+##### Angle
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical (0-359)
 * *Description:* The angle of the zone, 0 being dead north, 180 being dead south.
 
-#####Shape
+##### Shape
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Binary (Rectangle/Ellipse)
 * *Description:* Shape of the zone that will be created
 
-#####Infantry/Technical/Armour Pool
+##### Infantry/Technical/Armour Pool
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
 * *Description:* The number of groups from each individual pool in the module area. **-1 is infinite**
 
-#####Camp Delay
+##### Camp Delay
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
 * *Description:* How often the camp checks to see if it needs to spawn again. **Don't use very low values it'll complete an unnecessary amount of checks and might impact performance**
 
-#####Unit Template
+##### Unit Template
 * *Reqired:* No
 * *Types:* All
 * *Value:* One of the available [unit templates](https://github.com/kami-/admiral/wiki/Unit-Templates);
 * *Default:* Based on zone type either `adm_camp_defaultUnitTemplate`, `adm_patrol_defaultUnitTemplate`or `adm_cqc_defaultUnitTemplate `
 * *Description:* Sets the [unit template](https://github.com/kami-/admiral/wiki/Unit-Templates) used by the zone.
 
-#####Zone Template
+##### Zone Template
 * *Reqired:* No
 * *Types:* All
 * *Value:* One of the available [zone templates](https://github.com/kami-/admiral/wiki/Zone-Templates);
@@ -301,7 +301,7 @@ Now you can start the game and view the debug to check the zone has spawned corr
 
 TBD - Kami halp!
 
-##<a name="Random-Camps">Random Camps</a>
+## <a name="Random-Camps">Random Camps</a>
 
 Once you've completed the install open the editor and press F7 or select ```Modules``` from the list on the right:
 
@@ -317,58 +317,58 @@ Now from the sub-menu select ```Random Camp Zone``` and you'll be greeted by the
 
 ![Ondemand Settings](http://www.ark-group.org/files/admiral/random/module.png)
 
-###Zone Configurations
+### Zone Configurations
 
-#####Name
+##### Name
 * *Reqired:* No
 * *Types:* All
 * *Value:* Valid global variable name
 * *Description:* Similar to a trigger's name, the zone will be available as a global variable with the given name. For example given the `["name", "random1"]` entry, you will be able to reference the zone with `random1` global variable.
 
-#####Axis A + B
+##### Axis A + B
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
 * *Description:* The axis of the zone you want the module to create, example shows 100m by 100m zone. **Camps require an area sufficient to spawn units, make sure whatever you're spawning fits**
 
-#####Angle
+##### Angle
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical (0-359)
 * *Description:* The angle of the zone, 0 being dead north, 180 being dead south.
 
-#####Shape
+##### Shape
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Binary (Rectangle/Ellipse)
 * *Description:* Shape of the zone that will be created
 
-#####Infantry/Technical/Armour Pool
+##### Infantry/Technical/Armour Pool
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
 * *Description:* The number of groups from each individual pool in the module area.
 
-#####Infantry/Technical/Armour Spawn Chance
+##### Infantry/Technical/Armour Spawn Chance
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
 * *Description:* Chance of groups spawning (out of 100) each time a wave is spawned.
 
-#####Camp Delay
+##### Camp Delay
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
 * *Description:* How often the camp checks to see if it needs to spawn again. **Don't use very low values it'll complete an unnecessary amount of checks and might impact performance**
 
-#####Unit Template
+##### Unit Template
 * *Reqired:* No
 * *Types:* All
 * *Value:* One of the available [unit templates](https://github.com/kami-/admiral/wiki/Unit-Templates);
 * *Default:* Based on zone type either `adm_camp_defaultUnitTemplate`, `adm_patrol_defaultUnitTemplate`or `adm_cqc_defaultUnitTemplate `
 * *Description:* Sets the [unit template](https://github.com/kami-/admiral/wiki/Unit-Templates) used by the zone.
 
-#####Zone Template
+##### Zone Template
 * *Reqired:* No
 * *Types:* All
 * *Value:* One of the available [zone templates](https://github.com/kami-/admiral/wiki/Zone-Templates);
@@ -413,7 +413,7 @@ Now you can start the game and view the debug to check the zone has spawned corr
 
 TBD - Kami halp!
 
-##<a name="Periodic-Camps">Periodic Camps</a>
+## <a name="Periodic-Camps">Periodic Camps</a>
 
 Once you've completed the install open the editor and press F7 or select ```Modules``` from the list on the right:
 
@@ -429,70 +429,70 @@ Now from the sub-menu select ```Periodic Camp Zone``` and you'll be greeted by t
 
 ![Ondemand Settings](http://www.ark-group.org/files/admiral/periodic/module.png)
 
-###Zone Configurations
+### Zone Configurations
 
-#####Name
+##### Name
 * *Reqired:* No
 * *Types:* All
 * *Value:* Valid global variable name
 * *Description:* Similar to a trigger's name, the zone will be available as a global variable with the given name. For example given the `["name", "periodic1"]` entry, you will be able to reference the zone with `periodic1` global variable.
 
-#####Axis A + B
+##### Axis A + B
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
 * *Description:* The axis of the zone you want the module to create, example shows 100m by 100m zone. **Camps require an area sufficient to spawn units, make sure whatever you're spawning fits**
 
-#####Angle
+##### Angle
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical (0-359)
 * *Description:* The angle of the zone, 0 being dead north, 180 being dead south.
 
-#####Shape
+##### Shape
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Binary (Rectangle/Ellipse)
 * *Description:* Shape of the zone that will be created
 
-#####Infantry/Technical/Armour Pool
+##### Infantry/Technical/Armour Pool
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
 * *Description:* The number of groups from each individual pool in the module area. **-1 is infinite**
 
-#####Infantry Group Delay
+##### Infantry Group Delay
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
 * *Description:* Delayed time between spawning infantry groups in 10's of seconds.
 
-#####Technical Group Delay
+##### Technical Group Delay
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
 * *Description:* Delayed time between spawning technical groups in 10's of seconds.
 
-#####Armour Group Delay
+##### Armour Group Delay
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
 * *Description:* Delayed time between spawning armour groups in 10's of seconds.
 
-#####Camp Delay
+##### Camp Delay
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Numerical
 * *Description:* How often the camp checks to see if it needs to spawn again. **Don't use very low values it'll complete an unnecessary amount of checks and might impact performance**. This needs to correlate with your Infantry/Technical/Armour group delay, e.g. if you set ``Infantry wave``` to 20 seconds but the camp only checks every 60 seconds, it will fire on 60 seconds, not 20 seconds. To make life easier we advise using multiples of 10.
 
-#####Unit Template
+##### Unit Template
 * *Reqired:* No
 * *Types:* All
 * *Value:* One of the available [unit templates](https://github.com/kami-/admiral/wiki/Unit-Templates);
 * *Default:* Based on zone type either `adm_camp_defaultUnitTemplate`, `adm_patrol_defaultUnitTemplate`or `adm_cqc_defaultUnitTemplate `
 * *Description:* Sets the [unit template](https://github.com/kami-/admiral/wiki/Unit-Templates) used by the zone.
 
-#####Zone Template
+##### Zone Template
 * *Reqired:* No
 * *Types:* All
 * *Value:* One of the available [zone templates](https://github.com/kami-/admiral/wiki/Zone-Templates);
@@ -537,7 +537,7 @@ Now you can start the game and view the debug to check the zone has spawned corr
 
 TBD - Kami halp!
 
-#<a name="Advanced-Techniques">Advanced Techniques</a>
+# <a name="Advanced-Techniques">Advanced Techniques</a>
 These are some slightly more advanced methods you can utilise to change the way admiral spawns or to further control the environment, this assumes you're comfortable with creating zones via modules already and won't cover the basics.
 
 ## Remote Triggers
