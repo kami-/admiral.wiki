@@ -1,101 +1,101 @@
 Admiral 0.8 still allows for triggers to be used in lieu of modules if you so require.
 
-#Install
+# Install
 
 * Copy the `admiral/` folder to the mission's root directory.
 * Insert `#include "admiral\admiral.h"` line into the `description.ext` file.
 
 
-#Zones
+# Zones
 
 A zone is an object that spawns groups of infantry, technicals and armour. There are different types of zones, each trying to solve different problems.
 
 
-##Configuration
+## Configuration
 
 A zone is configured with an array of config entries. An entry consists of a name and a value. Different zone types require different entries.
 
 * Example of entries: `[["name", "zone1"], ["type", "patrol"], ["pool", [3,1,0]]]`
 
-###Config Entries
+### Config Entries
 
-#####Name
+##### ame
 * *Reqired:* No
 * *Types:* All
 * *Value:* Valid global variable name
 * *Description:* Similar to a trigger's name, the zone will be available as a global variable with the given name. For example given the `["name", "patrol1"]` entry, you will be able to reference the zone with `patrol1` global variable.
 
-#####`type`
+##### `type`
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* `cqc`, `patrol`, `camp`
 * *Default:* None
 * *Description:* Sets the type of the zone.
 
-#####`position`
+##### `position`
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Valid [position](https://community.bistudio.com/wiki/Position)
 * *Default:* None
 * *Description:* Sets the center position of the zone, similiar to a trigger's position.
 
-#####`area`
+##### `area`
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* Valid [trigger area](https://community.bistudio.com/wiki/triggerArea)
 * *Default:* None
 * *Description:* Sets the shape and size of the zone, similiar to a trigger.
 
-#####`enabled`
+##### `enabled`
 * *Reqired:* No
 * *Types:* All
 * *Value:* `true`, `false`
 * *Default:* `true`
 * *Description:* Does nothing for now.
 
-#####`unitTemplate`
+##### `unitTemplate`
 * *Reqired:* No
 * *Types:* All
 * *Value:* One of the available [unit templates](https://github.com/kami-/admiral/wiki/Unit-Templates);
 * *Default:* Based on zone type either `adm_camp_defaultUnitTemplate`, `adm_patrol_defaultUnitTemplate`or `adm_cqc_defaultUnitTemplate `
 * *Description:* Sets the [unit template](https://github.com/kami-/admiral/wiki/Unit-Templates) used by the zone.
 
-#####`pool`
+##### `pool`
 * *Reqired:* Yes
 * *Types:* All
 * *Value:* `[<infantry groups>, <technical groups>, <armour groups>]` for camp and patrol, `<infantry units>` for cqc
 * *Default:* None
 * *Description:* Sets the number of spawned groups by type for a camp or patrol zone, or sets the maximum number of units spawned by a cqc zone.
 
-#####`zoneTemplate`
+##### `zoneTemplate`
 * *Reqired:* No
 * *Types:* All
 * *Value:* One of the available [zone templates](https://github.com/kami-/admiral/wiki/Zone-Templates);
 * *Default:* Based on zone type either `adm_camp_defaultZoneTemplate`, `adm_patrol_defaultZoneTemplate`or `adm_cqc_defaultzoneTemplate `
 * *Description:* Sets the [zone template](https://github.com/kami-/admiral/wiki/Zone-Templates) used by the zone.
 
-#####`campType`
+##### `campType`
 * *Reqired:* Yes
 * *Types:* `camp`
 * *Value:* `ondemand`, `periodic`, `random`
 * *Default:* None
 * *Description:* Sets the type of the camp zone.
 
-#####`wave`
+##### `wave`
 * *Reqired:* Yes
 * *Types:* `camp`
 * *Value:* `[<infantry groups>, <technical groups>, <armour groups>]`
 * *Default:* None
 * *Description:* Sets the number of groups spawned by a camp in a wave.
 
-#####`campDelay`
+##### `campDelay`
 * *Reqired:* No
 * *Types:* `camp`
 * *Value:* Number in seconds
 * *Default:* `10`
 * *Description:* A camp has to check if it can spawn a wave periodically. `campDelay` sets the delay in seconds between two checks. Setting this value too low can cause performance issues.
 
-#####`campDelay`
+##### `campDelay`
 * *Reqired:* No
 * *Types:* `periodic camp`, `random camp`
 * *Value:* `[<infantry groups>, <technical groups>, <armour groups>]`
@@ -110,11 +110,11 @@ Name|Value|Type|Requeired|Description
 `spawnChance`||`random`||
 `minHeight`|Number|`cqc`|No|The minimum height 
 
-#Using zones
+# Using zones
 
 Currently there are 3 types of zones, CQC for urban environments, Camps for reinforcements/wave attacks and Patrol for patrolling a given area.
 
-##CQC
+## CQC
 
 Used for urban combat. AI will spawn inside buildings and react to player presence. By default CQC AI is forced to look and fire at the closest enemy, if their line of sight is not blocked. This functionality significantly increases the reaction time of the AI, but can be turned off. The spawned infantry should stay at their spawn position, but they may move around. Spawned units are configured in the [unit template file](https://github.com/kami-/admiral/wiki/Unit-Templates), while their skills are set in the [zone template file](https://github.com/kami-/admiral/blob/master/admiral/zone_templates.h). Only infantry can be spawned with the CQC zones.
 
@@ -124,7 +124,7 @@ TODO adm_cqc_buildingCapacity
 
 
 
-###Configuration
+### Configuration
 
 TODO new image
 
@@ -146,13 +146,13 @@ Examples:
 * **Without minimum height:** `[thisTrigger, [["pool", 18]]] call adm_api_fnc_initZone;`
 * **With unit template:** `[thisTrigger, [["pool", 20], ["unitTemplate", "USMC_Woodland"]]] call adm_api_fnc_initZone;`
 
-##Patrol
+## Patrol
 
 Used for patrolling an area. AI will follow randomly generated waypoints in the zone area and react to enemy presence. Additionally AI will react to enemy based on their numbers and composition with [behavior system](Behavior.md). Infantry, technicals and armour can be spawned by the zones. Spawned units are configured in the [unit template file](https://github.com/kami-/admiral/wiki/Unit-Templates).
 
 To help frequent use cases, Patrol zones can be "moved" to a given position, or can "follow" a given object.
 
-###Configuration
+### Configuration
 
 ![Basic patrol configuration](http://i.imgur.com/KFfw9pD.png)
 
@@ -172,7 +172,7 @@ Examples:
 * **A bit of everything:** `[thisTrigger, [["pool", [3, 2, 1]]]] call adm_api_fnc_initZone;`
 * **With unit template:** `[thisTrigger, [["pool", [0, 0, 1]], ["unitTemplate", "RU_Woodland"]]] call adm_api_fnc_initZone;`
 
-###Move
+### Move
 
 Calling the function `[_zone, _position, _triggerArea] call adm_api_fnc_moveZone` will move the zone to `_position`. `_triggerArea` will change the shape and size of the zone, but can be omitted. The trigger area format is the same as [triggerArea](https://community.bistudio.com/wiki/triggerArea) used for editor triggers. Moving the zone will create new waypoints for the zone's groups at the new position. If you want a zone to follow a player/unit, use "follow" instead of moving the zone manually, becasue follow is more efficient.
 
@@ -180,7 +180,7 @@ Example:
 * **Move zone to player:** Given you have the zone named `move_zone`, `[move_zone, position player] call adm_api_fnc_moveZone`
 * **Move zone to concrete position with triggerArea:** Given you have the zone named `square_zone`, the position at `[100.5, 214.1, 1]` and you want a 500 metres square, `[square_zone, [100.5, 214.1, 1], [500, 500, 0, true]] call adm_api_fnc_moveZone`
 
-###Follow
+### Follow
 
 Calling the function `[_zone,_object,_delay,_triggerArea] call adm_api_fnc_followZone` will make the zone follow the given `_object`. _delay is the time elapsed between zone position updates (Keep delay as high as possible). `_triggerArea` will change the shape and size of the zone, but can be omitted. The trigger area format is the same as [triggerArea](https://community.bistudio.com/wiki/triggerArea) used for editor triggers. The zone's groups will follow the `_object`.
 
@@ -191,11 +191,11 @@ Example:
 * **Make zone follow a vehicle every minute with triggerArea:** Given you have the zone named `vehicle_zone`, the vehicle names 'follow_me' and you want a 400 metres circle, `[square_zone, follow_me, 60, [200, 200, 0, false]] call adm_api_fnc_moveZone`
 * **Stop follow zone:** Given you have the zone named `stop_me_zone`, `[stop_me_zone] call adm_patrol_fnc_stopFollowZone`
 
-##Camps
+## Camps
 
 Used for spawning multiple waves of AI. There are three types of camps, `periodic`, `ondemand` and `random`. Camps have waypoints that spawned groups will randomly choose from and follow. When a group reaches the end of the waypoints it will start patrolling the area. Additionally AI will react to enemy based on their numbers and composition with [behavior system](Behavior.md). Infantry, technicals and armour can be spawned by the zones. Spawned units are configured in the [unit template file](https://github.com/kami-/admiral/wiki/Unit-Templates).
 
-###Configuration
+### Configuration
 
 These are the minimal requirements for a trigger to work as a Camp zone, but each camp type can have additional requirements:
 
