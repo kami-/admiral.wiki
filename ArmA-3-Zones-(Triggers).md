@@ -19,7 +19,7 @@ A zone is configured with an array of config entries. An entry consists of a nam
 
 ### Config Entries
 
-##### ame
+##### `name`
 * *Reqired:* No
 * *Types:* All
 * *Value:* Valid global variable name
